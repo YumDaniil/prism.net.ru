@@ -5,59 +5,72 @@
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
   var projects = {
-    compare: {
-      index: '01',
-      kind: 'ИНСТРУМЕНТ',
-      status: 'Доступен',
-      title: 'Prism Site Compare',
-      description: 'Сравнивайте снимки экранов и веб-страницы — рядом, в наложении или переключаясь между ними.',
-      features: ['Снимки экрана', 'Веб-страницы', 'Три режима сравнения'],
-      url: 'https://prism.net.ru/projects/prism-site-compare/',
-      downloads: {
-        macOS: 'https://prism.net.ru/projects/prism-site-compare/downloads/Prism-Site-Compare-macOS-2.0.zip',
-        Windows: 'https://prism.net.ru/projects/prism-site-compare/downloads/Prism-Site-Compare-Windows-2.0.zip'
+      compare: {
+        index: '01',
+        kind: 'ИНСТРУМЕНТ',
+        status: 'Доступен',
+        title: 'Prism Site Compare',
+        description: 'Сравнивайте снимки экранов и веб-страницу — рядом, в наложении или переключаясь между ними.',
+        features: ['Снимки экрана', 'Веб-страницы', 'Три режима сравнения'],
+        url: 'https://prism.net.ru/projects/prism-site-compare/',
+        downloads: {
+          macOS: 'https://prism.net.ru/projects/prism-site-compare/downloads/Prism-Site-Compare-macOS-2.0.zip',
+          Windows: 'https://prism.net.ru/projects/prism-site-compare/downloads/Prism-Site-Compare-Windows-2.0.zip'
+        }
+      },
+      exif: {
+        index: '02',
+        kind: 'ИНСТРУМЕНТ',
+        status: 'Доступен',
+        title: 'Prism Photo EXIF',
+        description: 'Смотрите EXIF, GPS и служебные данные фотографии. Убирайте лишнее перед публикацией — оригинал остаётся нетронутым.',
+        features: ['Просмотр EXIF и GPS', 'Очистка JPEG и PNG', 'Локально, без загрузки'],
+        url: 'https://prism.net.ru/projects/prism-photo-exif/',
+        downloads: {
+          macOS: 'https://prism.net.ru/projects/prism-photo-exif/downloads/Prism-Photo-EXIF-macOS-1.0.zip',
+          Windows: 'https://prism.net.ru/projects/prism-photo-exif/downloads/Prism-Photo-EXIF-Windows-1.0.zip'
+        }
+      },
+      renew: {
+        index: '03',
+        kind: 'ТРЕКЕР',
+        status: 'Доступен',
+        title: 'Prism Renew',
+        description: 'Локальный трекер подписок: автопродления, разовые оплаты, периоды оплаты и реальная сумма списаний.',
+        features: ['Автопродление', 'Периоды оплаты', 'Приложения macOS и Windows'],
+        url: 'https://prism.net.ru/projects/prism-renew/',
+        downloads: {
+          macOS: 'https://prism.net.ru/projects/prism-renew/downloads/Prism-Renew-macOS-1.1.zip',
+          Windows: 'https://prism.net.ru/projects/prism-renew/downloads/Prism-Renew-Windows-1.1.zip'
+        }
+      },
+      tidy: {
+        index: '04',
+        kind: 'ФАЙЛЫ',
+        status: 'Beta',
+        title: 'Prism Tidy',
+        description: 'Разложите завалы файлов по папкам. Prism Tidy предлагает план и ждёт подтверждения — ничего не удаляется автоматически.',
+        features: ['Порядок в «Загрузках»', 'Предложения по папкам', 'Только после подтверждения'],
+        url: 'https://prism.net.ru/projects/prism-tidy/',
+        downloads: {
+          macOS: 'https://prism.net.ru/projects/prism-tidy/downloads/Prism-Tidy-macOS-2.0.zip',
+          Windows: 'https://prism.net.ru/projects/prism-tidy/downloads/Prism-Tidy-Windows-2.0.zip'
+        }
+      },
+      preflight: {
+        index: '05',
+        kind: 'ПРОВЕРКА',
+        status: 'Прототип',
+        title: 'Prism Preflight',
+        description: 'Предсдачная проверка сайта до 20 страниц: битые ссылки, SSL, security-заголовки, мобильный скриншот, вес страниц. Отчёт с брендом агентства.',
+        features: ['Обход до 20 страниц', 'SSL, security-заголовки, битые ссылки', 'Мобильный скриншот 390×844, вес страницы', 'Сравнение отчётов, экспорт JSON / CSV / PDF', 'Режим «Вид клиента»'],
+        url: 'https://prism.net.ru/projects/prism-preflight/',
+        downloads: {
+          macOS: 'https://prism.net.ru/projects/prism-preflight/downloads/Prism-Preflight-macOS-0.4.zip',
+          web: 'http://localhost:8093'
+        }
       }
-    },
-    exif: {
-      index: '02',
-      kind: 'ИНСТРУМЕНТ',
-      status: 'Доступен',
-      title: 'Prism Photo EXIF',
-      description: 'Смотрите EXIF, GPS и служебные данные фотографии. Убирайте лишнее перед публикацией — оригинал остаётся нетронутым.',
-      features: ['Просмотр EXIF и GPS', 'Очистка JPEG и PNG', 'Локально, без загрузки'],
-      url: 'https://prism.net.ru/projects/prism-photo-exif/',
-      downloads: {
-        macOS: 'https://prism.net.ru/projects/prism-photo-exif/downloads/Prism-Photo-EXIF-macOS-1.0.zip',
-        Windows: 'https://prism.net.ru/projects/prism-photo-exif/downloads/Prism-Photo-EXIF-Windows-1.0.zip'
-      }
-    },
-    renew: {
-      index: '03',
-      kind: 'ТРЕКЕР',
-      status: 'Доступен',
-      title: 'Prism Renew',
-      description: 'Локальный трекер подписок: автопродления, разовые оплаты, периоды оплаты и реальная сумма списаний.',
-      features: ['Автопродление', 'Периоды оплаты', 'Приложения macOS и Windows'],
-      url: 'https://prism.net.ru/projects/prism-renew/',
-      downloads: {
-        macOS: 'https://prism.net.ru/projects/prism-renew/downloads/Prism-Renew-macOS-1.1.zip',
-        Windows: 'https://prism.net.ru/projects/prism-renew/downloads/Prism-Renew-Windows-1.1.zip'
-      }
-    },
-    tidy: {
-      index: '04',
-      kind: 'ФАЙЛЫ',
-      status: 'Beta',
-      title: 'Prism Tidy',
-      description: 'Разложите завалы файлов по папкам. Prism Tidy предлагает план и ждёт подтверждения — ничего не удаляется автоматически.',
-      features: ['Порядок в «Загрузках»', 'Предложения по папкам', 'Только после подтверждения'],
-      url: 'https://prism.net.ru/projects/prism-tidy/',
-      downloads: {
-        macOS: 'https://prism.net.ru/projects/prism-tidy/downloads/Prism-Tidy-macOS-2.0.zip',
-        Windows: 'https://prism.net.ru/projects/prism-tidy/downloads/Prism-Tidy-Windows-2.0.zip'
-      }
-    }
-  };
+    };
 
   var modal = document.getElementById('project-modal');
   var panel = modal ? modal.querySelector('.project-modal__panel') : null;
@@ -200,6 +213,13 @@
     var project = currentProject;
     var url = project && project.downloads ? project.downloads[platform] : null;
     if (!url) return;
+    if (platform === 'web') {
+      note.textContent = 'Открытие веб-версии…';
+      closeMenu(false);
+      window.open(url, '_blank', 'noopener,noreferrer');
+      demoButton.focus({ preventScroll: true });
+      return;
+    }
     note.textContent = 'Скачивание для ' + platform + ' начинается…';
     closeMenu(false);
     var link = document.createElement('a');
