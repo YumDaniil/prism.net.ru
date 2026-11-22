@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Prism Preflight — проверка сайта перед сдачей</title>
+  <meta name="description" content="Прототип белого отчёта о проверке сайта перед сдачей клиенту.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__glow ambient__glow--one"></div>
+    <div class="ambient__glow ambient__glow--two"></div>
+    <div class="ambient__grid"></div>
+    <div class="ambient__vignette"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Prism Preflight">
+      <span class="brand__mark">P</span>
+      <span class="brand__text">
+        <span class="brand__name">Prism Preflight</span>
+        <span class="brand__sub">White-label проверка сайта</span>
+      </span>
+    </a>
+    <div class="topbar__right">
+      <span class="status-pill"><span class="status-pill__dot"></span> прототип 0.3</span>
+      <span class="topbar__note">для веб-студий и фрилансеров</span>
+    </div>
+  </header>
+
+  <div class="shell" id="shell">
+    <aside class="controls" id="controls" aria-label="Параметры проверки">
+      <div class="eyebrow"><span></span>Проверка</div>
+      <h1 class="controls__title">Отчёт, который<br><em>не стыдно</em> отдать клиенту.</h1>
+      <p class="controls__lead">
+        Вставьте адрес сайта. Прототип проверит публичные страницы и соберёт
+        замечания в отчёт с брендом вашей студии.
+      </p>
+
+      <form id="checkForm" class="form" novalidate>
+        <label class="field">
+          <span class="field__label">Адрес сайта</span>
+          <input id="urlInput" name="url" type="url" inputmode="url"
+                 placeholder="https://example.com" autocomplete="url" required
+                 value="https://example.com">
+        </label>
+
+        <label class="field">
+          <span class="field__label">Название агентства</span>
+          <input id="agencyInput" name="agency" type="text"
+                 placeholder="Example" autocomplete="organization"
+                 maxlength="48" value="Example">
+        </label>
+
+        <div class="field">
+          <span class="field__label">Акцент отчёта</span>
+          <div class="swatches" id="swatches" role="group" aria-label="Цвет отчёта">
+            <button type="button" class="swatch is-active" data-accent="#e8c486" aria-label="Золотой" aria-pressed="true"></button>
+            <button type="button" class="swatch" data-accent="#ef927c" aria-label="Персиковый" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-accent="#a9c6c3" aria-label="Мятный" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-accent="#9fb7e8" aria-label="Голубой" aria-pressed="false"></button>
+          </div>
+        </div>
+
+        <div class="form__actions">
+          <button class="btn btn--primary" id="checkBtn" type="submit">
+            <span class="btn__spinner" aria-hidden="true"></span>
+            <span class="btn__label">Проверить сайт</span>
+          </button>
+          <button class="btn btn--ghost" id="demoBtn" type="button">Демо-отчёт</button>
+        </div>
+        <p class="form__status" id="formStatus" role="status">
+          Демо-режим. Для реальной проверки запустите локальный чекер.
+        </p>
+      </form>
+
+      <div class="limits">
+        <div class="limits__item">
+          <span class="limits__num">01</span>
+          <p><strong>Публичные страницы.</strong> Без авторизации и закрытых разделов.</p>
+        </div>
+        <div class="limits__item">
+          <span class="limits__num">02</span>
+          <p><strong>Алгоритм, не ИИ.</strong> Проверки детерминированные и проверяемые.</p>
+        </div>
+        <div class="limits__item">
+          <span class="limits__num">03</span>
+          <p><strong>Прототип.</strong> Не заменяет ручной QA и юридический аудит.</p>
+        </div>
+      </div>
+    </aside>
+
+    <main class="workspace" aria-label="Отчёт">
+      <div class="workspace__toolbar">
+        <div class="toolbar__left">
+          <span class="toolbar__label">Отчёт</span>
+          <span class="toolbar__meta" id="reportMeta">демо · 24 страницы</span>
+        </div>
+        <div class="toolbar__actions">
+          <button class="tool btn" id="clientViewBtn" type="button">Вид клиента</button>
+          <button class="tool btn" id="printBtn" type="button">Экспорт PDF</button>
+        </div>
+      </div>
+
+      <article class="report" id="report">
+        <section class="cover">
+          <div class="cover__top">
+            <div class="cover__brand">
+              <span class="agency-mark" id="agencyMark">EX</span>
+              <div>
+                <p class="cover__agency" id="agencyName">Example</p>
+                <p class="cover__kind">Preflight report · проверка перед сдачей</p>
+              </div>
+            </div>
+            <div class="cover__stamp">
+              <span>Prism</span>
+              <span>Preflight</span>
+            </div>
+          </div>
+
+          <div class="cover__main">
+            <div class="cover__copy">
+              <p class="cover__eyebrow">Отчёт о готовности сайта</p>
+              <h2 class="cover__title" id="reportDomain">example.com</h2>
+              <p class="cover__desc">
+                Проверка публичных страниц перед передачей клиенту.
+                Ниже — что уже в порядке и что стоит исправить до запуска.
+              </p>
+              <div class="cover__facts">
+                <span id="coverDate">16 ноября 2026</span>
+                <span class="dot"></span>
+                <span id="coverPages">24 страницы</span>
+                <span class="dot"></span>
+                <span>только публичные данные</span>
+              </div>
+            </div>
+
+            <div class="score" id="scoreRing" style="--score: 78">
+              <div class="score__inner">
+                <span class="score__value" id="scoreValue">78</span>
+                <span class="score__label">из 100</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cover__bottom">
+            <span id="coverVerdict">Можно сдавать после 4 исправлений</span>
+            <span class="cover__sign">Сформировано в Prism Preflight</span>
+          </div>
+        </section>
+
+        <section class="summary" aria-label="Сводка">
+          <div class="metric metric--critical">
+            <span class="metric__label">Критично</span>
+            <strong class="metric__value" id="criticalCount">2</strong>
+            <span class="metric__note">до сдачи</span>
+          </div>
+          <div class="metric metric--warning">
+            <span class="metric__label">Желательно</span>
+            <strong class="metric__value" id="warningCount">5</strong>
+            <span class="metric__note">в течение недели</span>
+          </div>
+          <div class="metric">
+            <span class="metric__label">Проверено</span>
+            <strong class="metric__value" id="checkedCount">24</strong>
+            <span class="metric__note">публичных страниц</span>
+          </div>
+          <div class="metric">
+            <span class="metric__label">Время</span>
+            <strong class="metric__value" id="timeCount">3,2 с</strong>
+            <span class="metric__note">на проверку</span>
+          </div>
+        </section>
+
+        <section class="findings" aria-labelledby="findingsTitle">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Что нашлось</p>
+              <h3 id="findingsTitle">Замечания по приоритетам</h3>
+            </div>
+            <div class="filters" id="filters" role="group" aria-label="Фильтр замечаний">
+              <button type="button" class="filter is-active" data-filter="all">Все <span id="allCount">7</span></button>
+              <button type="button" class="filter" data-filter="critical">Критичные <span id="criticalFilterCount">2</span></button>
+              <button type="button" class="filter" data-filter="warning">Желательные <span id="warningFilterCount">5</span></button>
+            </div>
+          </div>
+
+          <div class="finding-list" id="findingList"></div>
+
+          <div class="empty" id="emptyState" hidden>
+            <p class="empty__title">По этому фильтру замечаний нет.</p>
+            <p class="empty__text">Вернитесь к полному списку или проверьте другой сайт.</p>
+          </div>
+        </section>
+
+        <section class="next-step">
+          <div>
+            <p class="section-kicker">Следующий шаг</p>
+            <h3>Исправить критичное — и можно сдавать.</h3>
+            <p id="nextStepText">
+              Сначала битые ссылки и форму обратной связи. Остальное можно
+              закрыть в течение недели, не задерживая передачу проекта.
+            </p>
+          </div>
+          <div class="next-step__seal">
+            <span>Prism</span>
+            <span>Preflight</span>
+            <small>prototype</small>
+          </div>
+        </section>
+
+        <footer class="report__footer">
+          <span id="footerAgency">Example</span>
+          <span>Отчёт сформирован автоматически · только публичные страницы</span>
+          <span>prism.net.ru</span>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">Для прототипа нужен JavaScript. Включите его и обновите страницу.</p>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>

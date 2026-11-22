@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d0a">
-  <meta name="description" content="Prism Preflight — предсдачная проверка сайта до 20 страниц. Битые ссылки, SSL, security-заголовки, мобильный скриншот, вес страницы. macOS 0.4 и веб-версия на localhost:8093.">
+  <meta name="description" content="Prism Preflight — предсдачная проверка сайта до 20 страниц. Битые ссылки, SSL, security-заголовки, мобильный скриншот, вес страницы. macOS 0.4, веб-версия, Windows в разработке.">
   <title>Prism Preflight — проверка перед сдачей</title>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <style>
@@ -136,12 +136,15 @@
           <a class="button button--primary" href="./downloads/Prism-Preflight-macOS-0.4.zip" download>
             Скачать для macOS <span aria-hidden="true">↓</span>
           </a>
-          <a class="button" href="http://localhost:8093" target="_blank" rel="noopener noreferrer">
+          <a class="button" href="./web/" target="_blank" rel="noopener noreferrer">
             Веб-версия <span aria-hidden="true">↗</span>
+          </a>
+          <a class="button" href="./downloads/Prism-Preflight-Windows-0.4.zip" download style="opacity: 0.5; pointer-events: none;">
+            Windows <span aria-hidden="true">↓</span>
           </a>
           <a class="button" href="../../#projects">Другие проекты Prism</a>
         </div>
-        <p class="meta">macOS 12+ · ZIP · .app внутри · 0.4 (build 4)<br>Веб-версия: python3 server.py → http://localhost:8093<br>Не нотарифицировано. Первый запуск на macOS: правый клик → «Открыть».</p>
+        <p class="meta">macOS 12+ · ZIP · .app внутри · 0.4 (build 4)<br>Веб-версия: /web/ · Windows 0.4 в разработке<br>Не нотарифицировано. Первый запуск на macOS: правый клик → «Открыть».</p>
       </div>
 
       <aside class="mock" aria-label="Пример интерфейса отчёта Prism Preflight">
@@ -232,12 +235,13 @@
 
     <section class="download" aria-labelledby="download-title">
       <div>
-        <h2 class="download__title" id="download-title">Prism Preflight для macOS и веб</h2>
-        <p class="download__text">0.4 · macOS: .app в ZIP · Веб: python3 server.py → localhost:8093</p>
+        <h2 class="download__title" id="download-title">Prism Preflight для macOS, веб и Windows</h2>
+        <p class="download__text">0.4 · macOS: .app в ZIP · Веб: /web/ · Windows 0.4 в разработке</p>
       </div>
       <div class="actions">
         <a class="button button--primary" href="./downloads/Prism-Preflight-macOS-0.4.zip" download>macOS 0.4 <span aria-hidden="true">↓</span></a>
-        <a class="button" href="http://localhost:8093" target="_blank" rel="noopener noreferrer">Веб-версия <span aria-hidden="true">↗</span></a>
+        <a class="button" href="./web/" target="_blank" rel="noopener noreferrer">Веб-версия <span aria-hidden="true">↗</span></a>
+        <a class="button" href="./downloads/Prism-Preflight-Windows-0.4.zip" download style="opacity: 0.5; pointer-events: none;">Windows <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
@@ -256,7 +260,7 @@
 
     <footer class="footer">
       <span>Prism Preflight · 0.4 прототип</span>
-      <a href="../../">prism.net.ru</span>
+      <a href="../../">prism.net.ru</a>
       <span>Локальная проверка · без аккаунта</span>
     </footer>
 
