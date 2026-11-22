@@ -1,0 +1,541 @@
+{
+  "site": "/Users/YumDaniil/Documents/Проект Экосистема Prism/Prism Site/versions/v4",
+  "url": "file:///Users/YumDaniil/Documents/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%AD%D0%BA%D0%BE%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%20Prism/Prism%20Site/versions/v4/index.html",
+  "checks": {
+    "desktop_layout_1440": {
+      "passed": true,
+      "details": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "width": 1440,
+          "bodyWidth": 1440,
+          "height": 2776
+        },
+        "heroCopy": {
+          "left": 74.875,
+          "right": 703.515625,
+          "top": 270.671875,
+          "bottom": 730.6875,
+          "width": 628.640625,
+          "height": 460.015625,
+          "scrollWidth": 629,
+          "clientWidth": 629
+        },
+        "scrollCue": {
+          "left": 74.875,
+          "right": 358.390625,
+          "top": 858.0625,
+          "bottom": 874.1875,
+          "width": 283.515625,
+          "height": 16.125,
+          "scrollWidth": 284,
+          "clientWidth": 284
+        },
+        "title": {
+          "left": 74.875,
+          "right": 703.515625,
+          "top": 311.78125,
+          "bottom": 528.34375,
+          "width": 628.640625,
+          "height": 216.5625,
+          "scrollWidth": 629,
+          "clientWidth": 629
+        },
+        "prism": {
+          "left": 737.109375,
+          "right": 1341.125,
+          "top": 257.15625,
+          "bottom": 716.203125,
+          "width": 604.015625,
+          "height": 459.046875,
+          "scrollWidth": 604,
+          "clientWidth": 604
+        },
+        "motionReady": true,
+        "motionCanvas": {
+          "width": 1440,
+          "height": 900,
+          "opacity": "1",
+          "display": "block"
+        },
+        "nav": {
+          "left": 1231.1875,
+          "right": 1365.125,
+          "top": 20.6875,
+          "bottom": 64.6875,
+          "width": 133.9375,
+          "height": 44,
+          "scrollWidth": 134,
+          "clientWidth": 134
+        },
+        "projectEmpty": {
+          "left": 74.875,
+          "right": 1365.125,
+          "top": 2309.340576171875,
+          "bottom": 2517.340576171875,
+          "width": 1290.25,
+          "height": 208,
+          "scrollWidth": 1290,
+          "clientWidth": 1290
+        },
+        "footer": {
+          "left": 0,
+          "right": 1440,
+          "top": 2643.140625,
+          "bottom": 2775.9375,
+          "width": 1440,
+          "height": 132.796875,
+          "scrollWidth": 1440,
+          "clientWidth": 1440
+        },
+        "prismOpacity": "0.12",
+        "reveals": {
+          "total": 9,
+          "shown": 2
+        }
+      }
+    },
+    "page_title": {
+      "passed": true,
+      "details": "Prism — цифровое яснее"
+    },
+    "motion_scene_visible_at_top": {
+      "passed": true,
+      "details": {
+        "width": 1440,
+        "height": 900,
+        "opacity": "1",
+        "display": "block"
+      }
+    },
+    "canvas_scene_changes_over_time": {
+      "passed": true,
+      "details": {
+        "first": 718705,
+        "second": 724024
+      }
+    },
+    "click_pulse_stays_small_then_dissolves": {
+      "passed": true,
+      "details": {
+        "count": 105,
+        "countAfterSettle": 105,
+        "maxRadius": 58,
+        "firstRadius": 0.1683829811979884,
+        "firstAlpha": 0.28,
+        "lastAlpha": 0,
+        "timeSpan": 863.7000000029802,
+        "countBeforeSettle": 105
+      }
+    },
+    "scroll_drives_prism_and_beam": {
+      "passed": true,
+      "details": {
+        "progress": 0.6189,
+        "rotation": "202.80deg",
+        "scale": "0.980",
+        "opacity": "0.963",
+        "beamDasharray": "892.022",
+        "beamDashoffset": "339.977"
+      }
+    },
+    "prism_scroll_motion_is_smoothed": {
+      "passed": true,
+      "details": {
+        "sampleCount": 85,
+        "maxRotationStep": 27.400000000000034,
+        "finalRotation": 540,
+        "progress": 1
+      }
+    },
+    "all_scroll_reveals_appear": {
+      "passed": true,
+      "details": {
+        "all": 9,
+        "shown": 9
+      }
+    },
+    "mobile_layout_390_no_horizontal_overflow": {
+      "passed": true,
+      "details": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "bodyWidth": 390,
+          "height": 2230
+        },
+        "heroCopy": {
+          "left": 20,
+          "right": 370,
+          "top": 136,
+          "bottom": 497.140625,
+          "width": 350,
+          "height": 361.140625,
+          "scrollWidth": 350,
+          "clientWidth": 350
+        },
+        "scrollCue": {
+          "left": 20,
+          "right": 262.75,
+          "top": 806.015625,
+          "bottom": 820.609375,
+          "width": 242.75,
+          "height": 14.59375,
+          "scrollWidth": 243,
+          "clientWidth": 243
+        },
+        "title": {
+          "left": 20,
+          "right": 303.046875,
+          "top": 172.46875,
+          "bottom": 278.75,
+          "width": 283.046875,
+          "height": 106.28125,
+          "scrollWidth": 283,
+          "clientWidth": 283
+        },
+        "prism": {
+          "left": 55,
+          "right": 335,
+          "top": 577.40625,
+          "bottom": 790.203125,
+          "width": 280,
+          "height": 212.796875,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        "motionReady": true,
+        "motionCanvas": {
+          "width": 390,
+          "height": 844,
+          "opacity": "0.6",
+          "display": "block"
+        },
+        "nav": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "projectEmpty": {
+          "left": 20,
+          "right": 370,
+          "top": 1766.246826171875,
+          "bottom": 1956.762451171875,
+          "width": 350,
+          "height": 190.515625,
+          "scrollWidth": 350,
+          "clientWidth": 350
+        },
+        "footer": {
+          "left": 0,
+          "right": 390,
+          "top": 2015.359375,
+          "bottom": 2230.21875,
+          "width": 390,
+          "height": 214.859375,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "prismOpacity": "0.04",
+        "reveals": {
+          "total": 9,
+          "shown": 2
+        }
+      }
+    },
+    "mobile_primary_content_fits": {
+      "passed": true,
+      "details": {
+        "heroCopy": {
+          "left": 20,
+          "right": 370,
+          "top": 136,
+          "bottom": 497.140625,
+          "width": 350,
+          "height": 361.140625,
+          "scrollWidth": 350,
+          "clientWidth": 350
+        },
+        "title": {
+          "left": 20,
+          "right": 303.046875,
+          "top": 172.46875,
+          "bottom": 278.75,
+          "width": 283.046875,
+          "height": 106.28125,
+          "scrollWidth": 283,
+          "clientWidth": 283
+        },
+        "projectEmpty": {
+          "left": 20,
+          "right": 370,
+          "top": 1766.246826171875,
+          "bottom": 1956.762451171875,
+          "width": 350,
+          "height": 190.515625,
+          "scrollWidth": 350,
+          "clientWidth": 350
+        }
+      }
+    },
+    "mobile_click_pulse_stays_bounded_and_dissolves": {
+      "passed": true,
+      "details": {
+        "count": 105,
+        "countAfterSettle": 105,
+        "maxRadius": 46.8,
+        "firstRadius": 0.15946304470323067,
+        "firstAlpha": 0.28,
+        "lastAlpha": 0,
+        "countBeforeSettle": 105
+      }
+    },
+    "mobile_scroll_cue_fits_first_viewport": {
+      "passed": true,
+      "details": {
+        "left": 20,
+        "right": 262.75,
+        "top": 806.015625,
+        "bottom": 820.609375,
+        "width": 242.75,
+        "height": 14.59375,
+        "scrollWidth": 243,
+        "clientWidth": 243
+      }
+    },
+    "mobile_menu_closed_and_aria_synced": {
+      "passed": true,
+      "details": {
+        "hidden": true,
+        "expanded": "false",
+        "display": "none"
+      }
+    },
+    "mobile_menu_opens": {
+      "passed": true,
+      "details": {
+        "hidden": false,
+        "expanded": "true",
+        "label": "Закрыть меню",
+        "display": "flex"
+      }
+    },
+    "escape_closes_and_restores_focus": {
+      "passed": true,
+      "details": {
+        "hidden": true,
+        "expanded": "false",
+        "focusReturned": true
+      }
+    },
+    "nav_link_closes_menu": {
+      "passed": true,
+      "details": {
+        "hidden": true,
+        "expanded": "false",
+        "hash": "#idea"
+      }
+    },
+    "mobile_scroll_no_horizontal_overflow": {
+      "passed": true,
+      "details": {
+        "top": {
+          "width": 390,
+          "bodyWidth": 390,
+          "height": 2230
+        },
+        "scrolled": {
+          "width": 390,
+          "bodyWidth": 390,
+          "height": 2230
+        }
+      }
+    },
+    "all_mobile_scroll_reveals_appear": {
+      "passed": true,
+      "details": {
+        "all": 9,
+        "shown": 9
+      }
+    },
+    "narrow_mobile_no_overflow_and_cues_fit": {
+      "passed": true,
+      "details": {
+        "layout": {
+          "viewport": {
+            "width": 320,
+            "height": 740
+          },
+          "document": {
+            "width": 320,
+            "bodyWidth": 320,
+            "height": 2242
+          },
+          "heroCopy": {
+            "left": 20,
+            "right": 300,
+            "top": 136,
+            "bottom": 518.015625,
+            "width": 280,
+            "height": 382.015625,
+            "scrollWidth": 280,
+            "clientWidth": 280
+          },
+          "scrollCue": {
+            "left": 20,
+            "right": 262.75,
+            "top": 709.03125,
+            "bottom": 723.625,
+            "width": 242.75,
+            "height": 14.59375,
+            "scrollWidth": 243,
+            "clientWidth": 243
+          },
+          "title": {
+            "left": 20,
+            "right": 288.28125,
+            "top": 172.46875,
+            "bottom": 273.21875,
+            "width": 268.28125,
+            "height": 100.75,
+            "scrollWidth": 268,
+            "clientWidth": 268
+          },
+          "prism": {
+            "left": 64,
+            "right": 256,
+            "top": 547.3125,
+            "bottom": 693.21875,
+            "width": 192,
+            "height": 145.90625,
+            "scrollWidth": 192,
+            "clientWidth": 192
+          },
+          "motionReady": true,
+          "motionCanvas": {
+            "width": 320,
+            "height": 740,
+            "opacity": "0.6",
+            "display": "block"
+          },
+          "nav": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0,
+            "scrollWidth": 0,
+            "clientWidth": 0
+          },
+          "projectEmpty": {
+            "left": 20,
+            "right": 300,
+            "top": 1726.684326171875,
+            "bottom": 1968.168701171875,
+            "width": 280,
+            "height": 241.484375,
+            "scrollWidth": 280,
+            "clientWidth": 280
+          },
+          "footer": {
+            "left": 0,
+            "right": 320,
+            "top": 2026.765625,
+            "bottom": 2241.625,
+            "width": 320,
+            "height": 214.859375,
+            "scrollWidth": 320,
+            "clientWidth": 320
+          },
+          "prismOpacity": "0.04",
+          "reveals": {
+            "total": 9,
+            "shown": 2
+          }
+        },
+        "caption": {
+          "label": {
+            "left": 14.390625,
+            "right": 170.09375,
+            "top": 677.21875,
+            "bottom": 690.015625,
+            "width": 155.703125
+          },
+          "replay": {
+            "left": 235.703125,
+            "right": 305.609375,
+            "top": 667.625,
+            "bottom": 699.625,
+            "width": 69.90625
+          },
+          "visual": {
+            "left": 14.390625,
+            "right": 305.609375,
+            "top": 527.3125,
+            "bottom": 699.625,
+            "width": 291.21875
+          }
+        }
+      }
+    },
+    "reduced_motion_readable_and_static": {
+      "passed": true,
+      "details": {
+        "revealOpacity": "1",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "motionReady": false,
+        "canvasDisplay": "none",
+        "scrollBehavior": "auto",
+        "progress": "0.0000"
+      }
+    },
+    "no_js_content_remains_visible": {
+      "passed": true,
+      "details": {
+        "hasJsClass": false,
+        "total": 9,
+        "opacities": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "documentWidth": 390
+      }
+    },
+    "no_external_requests": {
+      "passed": true,
+      "details": []
+    },
+    "no_page_errors": {
+      "passed": true,
+      "details": []
+    },
+    "no_console_errors": {
+      "passed": true,
+      "details": []
+    }
+  },
+  "page_errors": [],
+  "console_errors": [],
+  "external_requests": [],
+  "verdict": "PASS",
+  "failed_checks": []
+}

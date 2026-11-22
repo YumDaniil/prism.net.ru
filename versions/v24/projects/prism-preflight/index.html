@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0a">
+  <meta name="description" content="Prism Preflight — предсдачная проверка сайта до 20 страниц. Битые ссылки, SSL, security-заголовки, мобильный скриншот, вес страницы. macOS 0.4 и веб-версия на localhost:8093.">
+  <title>Prism Preflight — проверка перед сдачей</title>
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0c09;
+      --panel: #111410;
+      --panel-soft: #171a15;
+      --ink: #f3f0e7;
+      --muted: #b8b3a6;
+      --quiet: #969188;
+      --amber: #e8c486;
+      --amber-bright: #f2d7a2;
+      --teal: #9bc5be;
+      --peach: #df9b83;
+      --line: rgb(241 237 225 / 12%);
+      --line-strong: rgb(241 237 225 / 24%);
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Avenir Next", "Segoe UI", Arial, sans-serif;
+      --mono: "SFMono-Regular", "SF Mono", Consolas, monospace;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--bg); }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: clip;
+      background:
+        radial-gradient(circle at 8% -8%, rgb(232 196 134 / 9%), transparent 32rem),
+        radial-gradient(circle at 92% 10%, rgb(155 197 190 / 6%), transparent 30rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 26px 0 52px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 30px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand__mark {
+      display: grid; place-items: center; width: 38px; height: 38px;
+      border: 1px solid rgb(232 196 134 / 42%); border-radius: 50%;
+      color: var(--amber); font-family: var(--serif); font-size: 19px; font-style: italic;
+      background: rgb(232 196 134 / 8%);
+    }
+    .brand__name { font-family: var(--serif); font-size: 17px; letter-spacing: .06em; }
+    .brand__name span { color: var(--amber); font-style: italic; }
+    .back { color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .08em; text-decoration: none; }
+    .back:hover { color: var(--amber); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr); gap: 56px; align-items: center; padding: 54px 0 60px; }
+    .eyebrow { margin: 0 0 14px; color: var(--amber); font-family: var(--mono); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: var(--serif); font-size: clamp(46px, 7vw, 82px); font-weight: 400; line-height: .95; letter-spacing: -.045em; }
+    h1 em { color: var(--amber); font-weight: 400; }
+    .lead { max-width: 520px; margin: 22px 0 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; }
+    .button {
+      display: inline-flex; align-items: center; gap: 9px; min-height: 44px;
+      padding: 11px 15px; border: 1px solid var(--line); border-radius: 9px;
+      color: var(--muted); background: var(--panel); text-decoration: none;
+      font-family: var(--sans); font-size: 12px; transition: transform .2s, border-color .2s;
+    }
+    .button:hover { transform: translateY(-1px); border-color: var(--line-strong); }
+    .button--primary { border-color: transparent; color: #26140f; background: linear-gradient(135deg, var(--amber), var(--amber-bright)); font-weight: 600; }
+    .meta { margin: 17px 0 0; color: var(--quiet); font-family: var(--mono); font-size: 9px; line-height: 1.7; }
+    .mock {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 18px;
+      background: var(--panel); box-shadow: 0 28px 80px rgb(0 0 0 / 28%);
+    }
+    .mock__bar { display: flex; align-items: center; gap: 5px; padding: 13px 15px; border-bottom: 1px solid var(--line); }
+    .mock__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+    .mock__dot:first-child { background: var(--peach); }
+    .mock__dot:nth-child(2) { background: var(--amber); }
+    .mock__dot:nth-child(3) { background: var(--teal); }
+    .mock__label { margin-left: 8px; color: var(--quiet); font-family: var(--mono); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+    .mock__body { padding: 16px; }
+    .mock__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .mock__title { font-family: var(--serif); font-size: 20px; }
+    .mock__count { color: var(--amber); font-family: var(--mono); font-size: 9px; }
+    .report-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 8px; }
+    .report-item { padding: 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel-soft); }
+    .report-label { color: var(--quiet); font-family: var(--mono); font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
+    .report-value { font-family: var(--serif); font-size: 16px; color: var(--ink); }
+    .report-value--amber { color: var(--amber); }
+    .report-value--teal { color: var(--teal); }
+    .report-value--peach { color: var(--peach); }
+    .mock__note { margin: 12px 0 0; padding: 10px; border: 1px solid rgb(232 196 134 / 22%); border-radius: 7px; color: var(--amber); background: rgb(232 196 134 / 6%); font-family: var(--mono); font-size: 8px; letter-spacing: .04em; }
+    .section { padding: 40px 0 0; border-top: 1px solid var(--line); }
+    .section__title { margin: 0 0 18px; font-family: var(--serif); font-size: 34px; font-weight: 400; letter-spacing: -.025em; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .card { padding: 18px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); }
+    .card__num { color: var(--amber); font-family: var(--mono); font-size: 9px; }
+    .card__title { margin: 11px 0 6px; font-size: 13px; font-weight: 600; }
+    .card__text { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .download { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 28px; padding: 22px; border: 1px solid rgb(232 196 134 / 28%); border-radius: 14px; background: rgb(232 196 134 / 6%); }
+    .download__title { margin: 0 0 4px; font-family: var(--serif); font-size: 24px; font-weight: 400; }
+    .download__text { margin: 0; color: var(--muted); font-size: 11px; }
+    .note-box { margin-top: 16px; padding: 14px 16px; border: 1px solid rgb(223 155 131 / 30%); border-radius: 10px; background: rgb(223 155 131 / 8%); color: var(--peach); font-family: var(--mono); font-size: 10px; line-height: 1.6; }
+    .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 42px; padding-top: 17px; border-top: 1px solid var(--line); color: var(--quiet); font-family: var(--mono); font-size: 8px; }
+    .footer a { color: var(--muted); text-decoration: none; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 34px; }
+      .grid { grid-template-columns: 1fr; }
+      .report-row { grid-template-columns: 1fr; }
+      .page { width: min(100% - 28px, 680px); }
+      .topbar { padding-bottom: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="../../../" aria-label="Prism — на главную">
+        <span class="brand__mark" aria-hidden="true">P</span>
+        <span class="brand__name">PRISM <span>/ Preflight</span></span>
+      </a>
+      <a class="back" href="../../../#projects">← Все проекты</a>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Prism Preflight · 0.4</p>
+        <h1 id="page-title">Проверка сайта<br><em>перед сдачей.</em></h1>
+        <p class="lead">Prism Preflight обходит публичный сайт до 20 страниц, проверяет битые ссылки, SSL, security-заголовки, делает мобильный скриншот и считает вес страниц. Отчёт с брендом агентства — готов к передаче клиенту.</p>
+        <div class="actions">
+          <a class="button button--primary" href="./downloads/Prism-Preflight-macOS-0.4.zip" download>
+            Скачать для macOS <span aria-hidden="true">↓</span>
+          </a>
+          <a class="button" href="http://localhost:8093" target="_blank" rel="noopener noreferrer">
+            Веб-версия <span aria-hidden="true">↗</span>
+          </a>
+          <a class="button" href="../../../#projects">Другие проекты Prism</a>
+        </div>
+        <p class="meta">macOS 12+ · ZIP · .app внутри · 0.4 (build 4)<br>Веб-версия: python3 server.py → http://localhost:8093<br>Не нотарифицировано. Первый запуск на macOS: правый клик → «Открыть».</p>
+      </div>
+
+      <aside class="mock" aria-label="Пример интерфейса отчёта Prism Preflight">
+        <div class="mock__bar" aria-hidden="true">
+          <span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span>
+          <span class="mock__label">PRISM / PREFLIGHT</span>
+        </div>
+        <div class="mock__body">
+          <div class="mock__head">
+            <span class="mock__title">Отчёт по example.com</span>
+            <span class="mock__count">Оценка 72 / 100</span>
+          </div>
+          <div class="report-row">
+            <div class="report-item">
+              <div class="report-label">SSL</div>
+              <div class="report-value report-value--teal">Действителен до 2027-05-13</div>
+            </div>
+            <div class="report-item">
+              <div class="report-label">Мобильная версия</div>
+              <div class="report-value report-value--amber">Снимок 390 × 844</div>
+            </div>
+          </div>
+          <div class="report-row">
+            <div class="report-item">
+              <div class="report-label">Битые ссылки</div>
+              <div class="report-value report-value--peach">3 из 40 проверено</div>
+            </div>
+            <div class="report-item">
+              <div class="report-label">Вес страницы</div>
+              <div class="report-value report-value--teal">HTML 240 КБ · ИЗО 1.2 МБ</div>
+            </div>
+          </div>
+          <p class="mock__note">Security-заголовки: CSP ✓ · HSTS ✓ · X-Frame-Options ✓ · X-Content-Type-Options ✓ · Referrer-Policy ✗</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" aria-labelledby="features-title">
+      <h2 class="section__title" id="features-title">Что проверяет Preflight</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="card__num">01</span>
+          <h3 class="card__title">Обход до 20 страниц</h3>
+          <p class="card__text">По внутренним ссылкам и sitemap.xml. Очередь в ширину, www и без www — один сайт.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">02</span>
+          <h3 class="card__title">Битые ссылки до 40</h3>
+          <p class="card__text">Метод HEAD с запасным GET для 405/501. Только внутренние ссылки проверяемого домена.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">03</span>
+          <h3 class="card__title">SSL и срок сертификата</h3>
+          <p class="card__text">Чтение листового сертификата через SecCertificateCopyValues. HSTS, mixed content.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">04</span>
+          <h3 class="card__title">Security-заголовки</h3>
+          <p class="card__text">Пять заголовков: HSTS, CSP, X-Content-Type-Options, Referrer-Policy, X-Frame-Options.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">05</span>
+          <h3 class="card__title">Мобильный скриншот</h3>
+          <p class="card__text">WKWebView 390 × 844 с iPhone UA. Нативный рендер без Playwright и сервера.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">06</span>
+          <h3 class="card__title">Вес страниц</h3>
+          <p class="card__text">HTML до 3 МБ на страницу плюс Content-Length первых 10 изображений главной.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">07</span>
+          <h3 class="card__title">Сравнение отчётов</h3>
+          <p class="card__text">Повторная проверка того же адреса — показывает разницу по замечаниям и оценкам.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">08</span>
+          <h3 class="card__title">Экспорт JSON / CSV / PDF</h3>
+          <p class="card__text">Полная структура данных для своей обработки. PDF — белый отчёт с брендом агентства.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">09</span>
+          <h3 class="card__title">Режим «Вид клиента»</h3>
+          <p class="card__text">Отчёт без технических деталей — только оценка, категории и приоритеты для заказчика.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="download" aria-labelledby="download-title">
+      <div>
+        <h2 class="download__title" id="download-title">Prism Preflight для macOS и веб</h2>
+        <p class="download__text">0.4 · macOS: .app в ZIP · Веб: python3 server.py → localhost:8093</p>
+      </div>
+      <div class="actions">
+        <a class="button button--primary" href="./downloads/Prism-Preflight-macOS-0.4.zip" download>macOS 0.4 <span aria-hidden="true">↓</span></a>
+        <a class="button" href="http://localhost:8093" target="_blank" rel="noopener noreferrer">Веб-версия <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <div class="note-box">
+      <strong>Windows 0.4 в разработке.</strong> Нативная сборка для Windows пока не готова. Веб-версия работает в браузере на любой ОС (демо-режим без сервера, полная проверка — с python-сервером).
+    </div>
+
+    <section class="section" aria-labelledby="report-title" style="margin-top: 40px;">
+      <h2 class="section__title" id="report-title">Пример отчёта</h2>
+      <div class="actions" style="margin-top: 18px; justify-content: flex-start;">
+        <a class="button button--primary" href="./downloads/Prism-Preflight-Report-Example.pdf" download>Скачать пример PDF <span aria-hidden="true">↓</span></a>
+        <a class="button" href="../../../#projects">Назад к проектам</a>
+      </div>
+      <p style="margin-top: 12px; color: var(--muted); font-size: 12px;">PDF-отчёт с брендом агентства: общая оценка, категории замечаний, SSL, мобильный снимок, вес, битые ссылки, security-заголовки.</p>
+    </section>
+
+    <footer class="footer">
+      <span>Prism Preflight · 0.4 прототип</span>
+      <a href="../../../">prism.net.ru</a>
+      <span>Локальная проверка · без аккаунта</span>
+    </footer>
+
+    <div style="margin-top: 28px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); text-align: center;">
+      <a class="button button--primary" href="mailto:hello@prism.net.ru?subject=Заявка%20на%20Prism%20Preflight" style="margin: 0 auto; display: inline-flex;">Оставить заявку <span aria-hidden="true">→</span></a>
+      <p style="margin: 12px 0 0; color: var(--quiet); font-family: var(--mono); font-size: 10px;">Напишем о готовности Windows-версии и коммерческом запуске.</p>
+    </div>
+  </main>
+</body>
+</html>

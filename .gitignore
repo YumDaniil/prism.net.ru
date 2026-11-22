@@ -1,0 +1,12 @@
+.DS_Store
+*.log
+*.tmp
+.idea/
+.vscode/
+*.swp
+*~
+node_modules/
+dist/
+build/
+*.xpi
+*.crx

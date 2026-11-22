@@ -1,0 +1,164 @@
+{
+  "site": "/Users/YumDaniil/Documents/Проект Экосистема Prism/Prism Site/versions/v6",
+  "url": "file:///Users/YumDaniil/Documents/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%AD%D0%BA%D0%BE%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%20Prism/Prism%20Site/versions/v6/index.html",
+  "checks": {
+    "desktop_title": {
+      "passed": true,
+      "details": "Prism — цифровое яснее"
+    },
+    "one_project_card": {
+      "passed": true,
+      "details": 1
+    },
+    "project_name": {
+      "passed": true,
+      "details": "Prism Site Compare"
+    },
+    "exact_destination": {
+      "passed": true,
+      "details": "https://prism.net.ru/projects/prism-site-compare/"
+    },
+    "honest_page_status": {
+      "passed": true,
+      "details": "Страница готовится"
+    },
+    "three_features": {
+      "passed": true,
+      "details": 3
+    },
+    "old_empty_state_removed": {
+      "passed": true,
+      "details": true
+    },
+    "desktop_no_horizontal_overflow": {
+      "passed": true,
+      "details": {
+        "title": "Prism — цифровое яснее",
+        "cardCount": 1,
+        "cardTitle": "Prism Site Compare",
+        "href": "https://prism.net.ru/projects/prism-site-compare/",
+        "status": "Страница готовится",
+        "featureCount": 3,
+        "noOldEmptyState": true,
+        "noHorizontalOverflow": true,
+        "cardInViewport": true,
+        "skipLinkHiddenWhenNotFocused": true,
+        "brokenAnchors": [],
+        "previewWidth": 610.7723388671875
+      }
+    },
+    "desktop_card_fits_viewport": {
+      "passed": true,
+      "details": {
+        "title": "Prism — цифровое яснее",
+        "cardCount": 1,
+        "cardTitle": "Prism Site Compare",
+        "href": "https://prism.net.ru/projects/prism-site-compare/",
+        "status": "Страница готовится",
+        "featureCount": 3,
+        "noOldEmptyState": true,
+        "noHorizontalOverflow": true,
+        "cardInViewport": true,
+        "skipLinkHiddenWhenNotFocused": true,
+        "brokenAnchors": [],
+        "previewWidth": 610.7723388671875
+      }
+    },
+    "desktop_skip_link_stays_hidden": {
+      "passed": true,
+      "details": true
+    },
+    "internal_anchors_resolve": {
+      "passed": true,
+      "details": []
+    },
+    "preview_has_width": {
+      "passed": true,
+      "details": 610.7723388671875
+    },
+    "mobile_no_horizontal_overflow": {
+      "passed": true,
+      "details": {
+        "title": "Prism — цифровое яснее",
+        "cardCount": 1,
+        "cardTitle": "Prism Site Compare",
+        "href": "https://prism.net.ru/projects/prism-site-compare/",
+        "status": "Страница готовится",
+        "featureCount": 3,
+        "noOldEmptyState": true,
+        "noHorizontalOverflow": true,
+        "cardInViewport": true,
+        "skipLinkHiddenWhenNotFocused": true,
+        "brokenAnchors": [],
+        "previewWidth": 339.609375
+      }
+    },
+    "mobile_card_fits_viewport": {
+      "passed": true,
+      "details": {
+        "title": "Prism — цифровое яснее",
+        "cardCount": 1,
+        "cardTitle": "Prism Site Compare",
+        "href": "https://prism.net.ru/projects/prism-site-compare/",
+        "status": "Страница готовится",
+        "featureCount": 3,
+        "noOldEmptyState": true,
+        "noHorizontalOverflow": true,
+        "cardInViewport": true,
+        "skipLinkHiddenWhenNotFocused": true,
+        "brokenAnchors": [],
+        "previewWidth": 339.609375
+      }
+    },
+    "mobile_skip_link_stays_hidden": {
+      "passed": true,
+      "details": true
+    },
+    "mobile_destination_matches": {
+      "passed": true,
+      "details": "https://prism.net.ru/projects/prism-site-compare/"
+    },
+    "mobile_menu_opens": {
+      "passed": true,
+      "details": {
+        "expanded": "true",
+        "visible": true
+      }
+    },
+    "project_nav_closes_mobile_menu": {
+      "passed": true,
+      "details": {
+        "expanded": "false",
+        "hash": "#projects"
+      }
+    },
+    "project_anchor_clears_sticky_header": {
+      "passed": true,
+      "details": {
+        "sectionTop": 87.671875,
+        "headerBottom": 72,
+        "unobscured": true
+      }
+    },
+    "no_uncaught_page_errors": {
+      "passed": true,
+      "details": []
+    },
+    "no_console_errors": {
+      "passed": true,
+      "details": []
+    },
+    "no_external_requests": {
+      "passed": true,
+      "details": []
+    }
+  },
+  "page_errors": [],
+  "console_errors": [],
+  "external_requests": [],
+  "summary": {
+    "passed": 22,
+    "failed": 0,
+    "failure_names": []
+  }
+}

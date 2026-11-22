@@ -1,0 +1,41 @@
+{
+  "site": "/Users/YumDaniil/Documents/Проект Экосистема Prism/Prism Site/versions/v4",
+  "results": [
+    {
+      "viewport": "desktop",
+      "frame_count": 120,
+      "animation_callback_count": 185,
+      "frame_interval_ms": {
+        "median": 8.9,
+        "p95": 17.4,
+        "max": 91.8,
+        "over_24ms": 4,
+        "over_33ms": 1,
+        "over_50ms": 1
+      },
+      "animation_callback_ms": {
+        "median": 0.1,
+        "p95": 0.2,
+        "max": 0.3
+      }
+    },
+    {
+      "viewport": "mobile",
+      "frame_count": 170,
+      "animation_callback_count": 268,
+      "frame_interval_ms": {
+        "median": 8.3,
+        "p95": 9.0,
+        "max": 9.2,
+        "over_24ms": 0,
+        "over_33ms": 0,
+        "over_50ms": 0
+      },
+      "animation_callback_ms": {
+        "median": 0.1,
+        "p95": 0.2,
+        "max": 0.3
+      }
+    }
+  ]
+}

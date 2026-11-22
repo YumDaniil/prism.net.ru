@@ -1,0 +1,829 @@
+{
+  "site": "/Users/YumDaniil/Documents/Проект Экосистема Prism/Prism Site/versions/v5",
+  "url": "file:///Users/YumDaniil/Documents/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%AD%D0%BA%D0%BE%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%20Prism/Prism%20Site/versions/v5/index.html",
+  "checks": {
+    "header_footer_brand_marks_match": {
+      "passed": true,
+      "details": {
+        "header": [
+          "0 0 40 40",
+          [
+            "{\"geometry\":{\"d\":\"M20 3.5 36.5 32H3.5L20 3.5Z\"},\"tag\":\"path\"}",
+            "{\"geometry\":{\"d\":\"m20 3.5 5.3 28.5M20 3.5 14.7 32\"},\"tag\":\"path\"}"
+          ]
+        ],
+        "footer": [
+          "0 0 40 40",
+          [
+            "{\"geometry\":{\"d\":\"M20 3.5 36.5 32H3.5L20 3.5Z\"},\"tag\":\"path\"}",
+            "{\"geometry\":{\"d\":\"m20 3.5 5.3 28.5M20 3.5 14.7 32\"},\"tag\":\"path\"}"
+          ]
+        ]
+      }
+    },
+    "project_empty_symbol_matches_brand_mark": {
+      "passed": true,
+      "details": {
+        "brand": [
+          "0 0 40 40",
+          [
+            "{\"geometry\":{\"d\":\"M20 3.5 36.5 32H3.5L20 3.5Z\"},\"tag\":\"path\"}",
+            "{\"geometry\":{\"d\":\"m20 3.5 5.3 28.5M20 3.5 14.7 32\"},\"tag\":\"path\"}"
+          ]
+        ],
+        "empty": [
+          "0 0 40 40",
+          [
+            "{\"geometry\":{\"d\":\"M20 3.5 36.5 32H3.5L20 3.5Z\"},\"tag\":\"path\"}",
+            "{\"geometry\":{\"d\":\"m20 3.5 5.3 28.5M20 3.5 14.7 32\"},\"tag\":\"path\"}"
+          ]
+        ]
+      }
+    },
+    "favicon_linked": {
+      "passed": true,
+      "details": [
+        {
+          "href": "file:///Users/YumDaniil/Documents/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%AD%D0%BA%D0%BE%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%20Prism/Prism%20Site/versions/v5/favicon.svg",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    "favicon_is_local_svg": {
+      "passed": true,
+      "details": [
+        {
+          "href": "file:///Users/YumDaniil/Documents/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%AD%D0%BA%D0%BE%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%20Prism/Prism%20Site/versions/v5/favicon.svg",
+          "type": "image/svg+xml",
+          "local_path": "/Users/YumDaniil/Documents/Проект Экосистема Prism/Prism Site/versions/v5/favicon.svg",
+          "is_local_svg": true,
+          "matches_header_mark": true
+        }
+      ]
+    },
+    "favicon_mark_matches_header": {
+      "passed": true,
+      "details": [
+        {
+          "href": "file:///Users/YumDaniil/Documents/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%AD%D0%BA%D0%BE%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%20Prism/Prism%20Site/versions/v5/favicon.svg",
+          "type": "image/svg+xml",
+          "local_path": "/Users/YumDaniil/Documents/Проект Экосистема Prism/Prism Site/versions/v5/favicon.svg",
+          "is_local_svg": true,
+          "matches_header_mark": true
+        }
+      ]
+    },
+    "hero_scroll_cue_removed": {
+      "passed": true,
+      "details": {
+        "scrollCueCount": 0,
+        "scrollCueTextPresent": false,
+        "replayIdCount": 0,
+        "replayButtonCount": 0
+      }
+    },
+    "hero_replay_button_removed": {
+      "passed": true,
+      "details": {
+        "scrollCueCount": 0,
+        "scrollCueTextPresent": false,
+        "replayIdCount": 0,
+        "replayButtonCount": 0
+      }
+    },
+    "header_starts_at_top": {
+      "passed": true,
+      "details": {
+        "top": 0,
+        "position": "sticky",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "backdropFilter": "blur(0px)",
+        "boxShadow": "none",
+        "borderBottomColor": "rgba(240, 238, 231, 0.14)",
+        "borderBottomWidth": "1px",
+        "minHeight": "86.4px",
+        "paddingTop": "0px",
+        "paddingBottom": "0px",
+        "color": "rgb(240, 238, 231)"
+      }
+    },
+    "back_to_top_hidden_at_top": {
+      "passed": true,
+      "details": {
+        "exists": true,
+        "visible": false,
+        "name": "Вернуться к началу страницы",
+        "ariaHidden": true,
+        "hasSvgArrow": true,
+        "tagName": "button",
+        "top": 829.5999755859375,
+        "bottom": 877.5999755859375,
+        "scrollY": 0,
+        "maxScroll": 1876,
+        "atBottom": false
+      }
+    },
+    "desktop_layout_1440": {
+      "passed": true,
+      "details": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "width": 1440,
+          "bodyWidth": 1440,
+          "height": 2776
+        },
+        "heroCopy": {
+          "left": 74.875,
+          "right": 703.515625,
+          "top": 270.671875,
+          "bottom": 730.6875,
+          "width": 628.640625,
+          "height": 460.015625,
+          "scrollWidth": 629,
+          "clientWidth": 629
+        },
+        "title": {
+          "left": 74.875,
+          "right": 703.515625,
+          "top": 311.78125,
+          "bottom": 528.34375,
+          "width": 628.640625,
+          "height": 216.5625,
+          "scrollWidth": 629,
+          "clientWidth": 629
+        },
+        "prism": {
+          "left": 737.109375,
+          "right": 1341.125,
+          "top": 264.71875,
+          "bottom": 723.765625,
+          "width": 604.015625,
+          "height": 459.046875,
+          "scrollWidth": 604,
+          "clientWidth": 604
+        },
+        "motionReady": true,
+        "motionCanvas": {
+          "width": 1440,
+          "height": 900,
+          "opacity": "1",
+          "display": "block"
+        },
+        "nav": {
+          "left": 1231.1875,
+          "right": 1365.125,
+          "top": 20.6875,
+          "bottom": 64.6875,
+          "width": 133.9375,
+          "height": 44,
+          "scrollWidth": 134,
+          "clientWidth": 134
+        },
+        "projectEmpty": {
+          "left": 74.875,
+          "right": 1365.125,
+          "top": 2309.340576171875,
+          "bottom": 2517.340576171875,
+          "width": 1290.25,
+          "height": 208,
+          "scrollWidth": 1290,
+          "clientWidth": 1290
+        },
+        "footer": {
+          "left": 0,
+          "right": 1440,
+          "top": 2643.140625,
+          "bottom": 2775.9375,
+          "width": 1440,
+          "height": 132.796875,
+          "scrollWidth": 1440,
+          "clientWidth": 1440
+        },
+        "prismOpacity": "0.12",
+        "reveals": {
+          "total": 9,
+          "shown": 2
+        }
+      }
+    },
+    "page_title": {
+      "passed": true,
+      "details": "Prism — цифровое яснее"
+    },
+    "motion_scene_visible_at_top": {
+      "passed": true,
+      "details": {
+        "width": 1440,
+        "height": 900,
+        "opacity": "1",
+        "display": "block"
+      }
+    },
+    "canvas_scene_changes_over_time": {
+      "passed": true,
+      "details": {
+        "first": 716083,
+        "second": 724216
+      }
+    },
+    "click_pulse_stays_small_then_dissolves": {
+      "passed": true,
+      "details": {
+        "count": 105,
+        "countAfterSettle": 105,
+        "maxRadius": 58,
+        "firstRadius": 0.18903703703702543,
+        "firstAlpha": 0.28,
+        "lastAlpha": 0,
+        "timeSpan": 865.5,
+        "countBeforeSettle": 105
+      }
+    },
+    "header_stays_pinned_and_changes_style_after_scroll": {
+      "passed": true,
+      "details": {
+        "at_top": {
+          "top": 0,
+          "position": "sticky",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backdropFilter": "blur(0px)",
+          "boxShadow": "none",
+          "borderBottomColor": "rgba(240, 238, 231, 0.14)",
+          "borderBottomWidth": "1px",
+          "minHeight": "86.4px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "color": "rgb(240, 238, 231)"
+        },
+        "scrolled": {
+          "top": 0,
+          "position": "sticky",
+          "backgroundColor": "rgba(16, 17, 15, 0.84)",
+          "backdropFilter": "blur(14px)",
+          "boxShadow": "rgba(0, 0, 0, 0.18) 0px 12px 28.8px 0px",
+          "borderBottomColor": "rgba(240, 238, 231, 0.2)",
+          "borderBottomWidth": "1px",
+          "minHeight": "86.4px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px",
+          "color": "rgb(240, 238, 231)"
+        },
+        "style_changes": {
+          "backgroundColor": {
+            "at_top": "rgba(0, 0, 0, 0)",
+            "scrolled": "rgba(16, 17, 15, 0.84)"
+          },
+          "backdropFilter": {
+            "at_top": "blur(0px)",
+            "scrolled": "blur(14px)"
+          },
+          "boxShadow": {
+            "at_top": "none",
+            "scrolled": "rgba(0, 0, 0, 0.18) 0px 12px 28.8px 0px"
+          },
+          "borderBottomColor": {
+            "at_top": "rgba(240, 238, 231, 0.14)",
+            "scrolled": "rgba(240, 238, 231, 0.2)"
+          }
+        }
+      }
+    },
+    "scroll_drives_prism_and_beam": {
+      "passed": true,
+      "details": {
+        "progress": 0.6183,
+        "rotation": "194.47deg",
+        "scale": "0.967",
+        "opacity": "0.957",
+        "beamDasharray": "892.022",
+        "beamDashoffset": "340.452"
+      }
+    },
+    "prism_scroll_motion_is_smoothed": {
+      "passed": true,
+      "details": {
+        "sampleCount": 87,
+        "maxRotationStep": 27.089999999999975,
+        "finalRotation": 540,
+        "progress": 1
+      }
+    },
+    "back_to_top_appears_at_bottom": {
+      "passed": true,
+      "details": {
+        "exists": true,
+        "visible": true,
+        "name": "Вернуться к началу страницы",
+        "ariaHidden": false,
+        "hasSvgArrow": true,
+        "tagName": "button",
+        "top": 820,
+        "bottom": 868,
+        "scrollY": 1876,
+        "maxScroll": 1876,
+        "atBottom": true
+      }
+    },
+    "back_to_top_has_accessible_name_and_svg_arrow": {
+      "passed": true,
+      "details": {
+        "exists": true,
+        "visible": true,
+        "name": "Вернуться к началу страницы",
+        "ariaHidden": false,
+        "hasSvgArrow": true,
+        "tagName": "button",
+        "top": 820,
+        "bottom": 868,
+        "scrollY": 1876,
+        "maxScroll": 1876,
+        "atBottom": true
+      }
+    },
+    "back_to_top_hides_when_returning_up": {
+      "passed": true,
+      "details": {
+        "exists": true,
+        "visible": false,
+        "name": "Вернуться к началу страницы",
+        "ariaHidden": true,
+        "hasSvgArrow": true,
+        "tagName": "button",
+        "top": 829.5999755859375,
+        "bottom": 877.5999755859375,
+        "scrollY": 0,
+        "maxScroll": 1876,
+        "atBottom": false
+      }
+    },
+    "back_to_top_click_scrolls_to_top": {
+      "passed": true,
+      "details": {
+        "before_click": {
+          "exists": true,
+          "visible": true,
+          "name": "Вернуться к началу страницы",
+          "ariaHidden": false,
+          "hasSvgArrow": true,
+          "tagName": "button",
+          "top": 820,
+          "bottom": 868,
+          "scrollY": 1876,
+          "maxScroll": 1876,
+          "atBottom": true
+        },
+        "after_click": {
+          "exists": true,
+          "visible": false,
+          "name": "Вернуться к началу страницы",
+          "ariaHidden": true,
+          "hasSvgArrow": true,
+          "tagName": "button",
+          "top": 829.5999755859375,
+          "bottom": 877.5999755859375,
+          "scrollY": 0,
+          "maxScroll": 1876,
+          "atBottom": false
+        }
+      }
+    },
+    "all_scroll_reveals_appear": {
+      "passed": true,
+      "details": {
+        "all": 9,
+        "shown": 9
+      }
+    },
+    "mobile_back_to_top_hidden_at_top_390": {
+      "passed": true,
+      "details": {
+        "exists": true,
+        "visible": false,
+        "name": "Вернуться к началу страницы",
+        "ariaHidden": true,
+        "hasSvgArrow": true,
+        "tagName": "button",
+        "top": 789.5999755859375,
+        "bottom": 837.5999755859375,
+        "scrollY": 0,
+        "maxScroll": 1386,
+        "atBottom": false
+      }
+    },
+    "mobile_layout_390_no_horizontal_overflow": {
+      "passed": true,
+      "details": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "bodyWidth": 390,
+          "height": 2230
+        },
+        "heroCopy": {
+          "left": 20,
+          "right": 370,
+          "top": 136,
+          "bottom": 497.140625,
+          "width": 350,
+          "height": 361.140625,
+          "scrollWidth": 350,
+          "clientWidth": 350
+        },
+        "title": {
+          "left": 20,
+          "right": 303.046875,
+          "top": 172.46875,
+          "bottom": 278.75,
+          "width": 283.046875,
+          "height": 106.28125,
+          "scrollWidth": 283,
+          "clientWidth": 283
+        },
+        "prism": {
+          "left": 55,
+          "right": 335,
+          "top": 595.34375,
+          "bottom": 808.140625,
+          "width": 280,
+          "height": 212.796875,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        "motionReady": true,
+        "motionCanvas": {
+          "width": 390,
+          "height": 844,
+          "opacity": "0.6",
+          "display": "block"
+        },
+        "nav": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "projectEmpty": {
+          "left": 20,
+          "right": 370,
+          "top": 1766.246826171875,
+          "bottom": 1956.762451171875,
+          "width": 350,
+          "height": 190.515625,
+          "scrollWidth": 350,
+          "clientWidth": 350
+        },
+        "footer": {
+          "left": 0,
+          "right": 390,
+          "top": 2015.359375,
+          "bottom": 2230.21875,
+          "width": 390,
+          "height": 214.859375,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "prismOpacity": "0.04",
+        "reveals": {
+          "total": 9,
+          "shown": 2
+        }
+      }
+    },
+    "mobile_primary_content_fits": {
+      "passed": true,
+      "details": {
+        "heroCopy": {
+          "left": 20,
+          "right": 370,
+          "top": 136,
+          "bottom": 497.140625,
+          "width": 350,
+          "height": 361.140625,
+          "scrollWidth": 350,
+          "clientWidth": 350
+        },
+        "title": {
+          "left": 20,
+          "right": 303.046875,
+          "top": 172.46875,
+          "bottom": 278.75,
+          "width": 283.046875,
+          "height": 106.28125,
+          "scrollWidth": 283,
+          "clientWidth": 283
+        },
+        "projectEmpty": {
+          "left": 20,
+          "right": 370,
+          "top": 1766.246826171875,
+          "bottom": 1956.762451171875,
+          "width": 350,
+          "height": 190.515625,
+          "scrollWidth": 350,
+          "clientWidth": 350
+        }
+      }
+    },
+    "mobile_click_pulse_stays_bounded_and_dissolves": {
+      "passed": true,
+      "details": {
+        "count": 105,
+        "countAfterSettle": 105,
+        "maxRadius": 46.8,
+        "firstRadius": 0.14912486734598204,
+        "firstAlpha": 0.28,
+        "lastAlpha": 0,
+        "countBeforeSettle": 105
+      }
+    },
+    "mobile_menu_closed_and_aria_synced": {
+      "passed": true,
+      "details": {
+        "hidden": true,
+        "expanded": "false",
+        "display": "none"
+      }
+    },
+    "mobile_menu_opens": {
+      "passed": true,
+      "details": {
+        "hidden": false,
+        "expanded": "true",
+        "label": "Закрыть меню",
+        "display": "flex"
+      }
+    },
+    "escape_closes_and_restores_focus": {
+      "passed": true,
+      "details": {
+        "hidden": true,
+        "expanded": "false",
+        "focusReturned": true
+      }
+    },
+    "nav_link_closes_menu": {
+      "passed": true,
+      "details": {
+        "hidden": true,
+        "expanded": "false",
+        "hash": "#idea"
+      }
+    },
+    "mobile_scroll_no_horizontal_overflow": {
+      "passed": true,
+      "details": {
+        "top": {
+          "width": 390,
+          "bodyWidth": 390,
+          "height": 2230
+        },
+        "scrolled": {
+          "width": 390,
+          "bodyWidth": 390,
+          "height": 2230
+        }
+      }
+    },
+    "mobile_back_to_top_appears_at_bottom_390": {
+      "passed": true,
+      "details": {
+        "exists": true,
+        "visible": true,
+        "name": "Вернуться к началу страницы",
+        "ariaHidden": false,
+        "hasSvgArrow": true,
+        "tagName": "button",
+        "top": 780,
+        "bottom": 828,
+        "scrollY": 1386,
+        "maxScroll": 1386,
+        "atBottom": true
+      }
+    },
+    "mobile_back_to_top_accessible_name_and_svg_arrow_390": {
+      "passed": true,
+      "details": {
+        "exists": true,
+        "visible": true,
+        "name": "Вернуться к началу страницы",
+        "ariaHidden": false,
+        "hasSvgArrow": true,
+        "tagName": "button",
+        "top": 780,
+        "bottom": 828,
+        "scrollY": 1386,
+        "maxScroll": 1386,
+        "atBottom": true
+      }
+    },
+    "mobile_back_to_top_hides_after_returning_up_390": {
+      "passed": true,
+      "details": {
+        "exists": true,
+        "visible": false,
+        "name": "Вернуться к началу страницы",
+        "ariaHidden": true,
+        "hasSvgArrow": true,
+        "tagName": "button",
+        "top": 789.5999755859375,
+        "bottom": 837.5999755859375,
+        "scrollY": 0,
+        "maxScroll": 1386,
+        "atBottom": false
+      }
+    },
+    "all_mobile_scroll_reveals_appear": {
+      "passed": true,
+      "details": {
+        "all": 9,
+        "shown": 9
+      }
+    },
+    "narrow_mobile_back_to_top_hidden_at_top_320": {
+      "passed": true,
+      "details": {
+        "exists": true,
+        "visible": false,
+        "name": "Вернуться к началу страницы",
+        "ariaHidden": true,
+        "hasSvgArrow": true,
+        "tagName": "button",
+        "top": 685.5999755859375,
+        "bottom": 733.5999755859375,
+        "scrollY": 0,
+        "maxScroll": 1502,
+        "atBottom": false
+      }
+    },
+    "narrow_mobile_no_overflow_and_caption_fits": {
+      "passed": true,
+      "details": {
+        "layout": {
+          "viewport": {
+            "width": 320,
+            "height": 740
+          },
+          "document": {
+            "width": 320,
+            "bodyWidth": 320,
+            "height": 2242
+          },
+          "heroCopy": {
+            "left": 20,
+            "right": 300,
+            "top": 136,
+            "bottom": 518.015625,
+            "width": 280,
+            "height": 382.015625,
+            "scrollWidth": 280,
+            "clientWidth": 280
+          },
+          "title": {
+            "left": 20,
+            "right": 288.28125,
+            "top": 172.46875,
+            "bottom": 273.21875,
+            "width": 268.28125,
+            "height": 100.75,
+            "scrollWidth": 268,
+            "clientWidth": 268
+          },
+          "prism": {
+            "left": 64,
+            "right": 256,
+            "top": 566.515625,
+            "bottom": 712.421875,
+            "width": 192,
+            "height": 145.90625,
+            "scrollWidth": 192,
+            "clientWidth": 192
+          },
+          "motionReady": true,
+          "motionCanvas": {
+            "width": 320,
+            "height": 740,
+            "opacity": "0.6",
+            "display": "block"
+          },
+          "nav": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0,
+            "width": 0,
+            "height": 0,
+            "scrollWidth": 0,
+            "clientWidth": 0
+          },
+          "projectEmpty": {
+            "left": 20,
+            "right": 300,
+            "top": 1726.684326171875,
+            "bottom": 1968.168701171875,
+            "width": 280,
+            "height": 241.484375,
+            "scrollWidth": 280,
+            "clientWidth": 280
+          },
+          "footer": {
+            "left": 0,
+            "right": 320,
+            "top": 2026.765625,
+            "bottom": 2241.625,
+            "width": 320,
+            "height": 214.859375,
+            "scrollWidth": 320,
+            "clientWidth": 320
+          },
+          "prismOpacity": "0.04",
+          "reveals": {
+            "total": 9,
+            "shown": 2
+          }
+        },
+        "caption": {
+          "label": {
+            "left": 14.390625,
+            "right": 170.09375,
+            "top": 686.828125,
+            "bottom": 699.625,
+            "width": 155.703125
+          },
+          "visual": {
+            "left": 14.390625,
+            "right": 305.609375,
+            "top": 546.515625,
+            "bottom": 699.625,
+            "width": 291.21875
+          }
+        }
+      }
+    },
+    "reduced_motion_readable_and_static": {
+      "passed": true,
+      "details": {
+        "revealOpacity": "1",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "motionReady": false,
+        "canvasDisplay": "none",
+        "scrollBehavior": "auto",
+        "progress": "0.0000"
+      }
+    },
+    "no_js_content_remains_visible": {
+      "passed": true,
+      "details": {
+        "hasJsClass": false,
+        "total": 9,
+        "opacities": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "documentWidth": 390
+      }
+    },
+    "no_external_requests": {
+      "passed": true,
+      "details": []
+    },
+    "no_page_errors": {
+      "passed": true,
+      "details": []
+    },
+    "no_console_errors": {
+      "passed": true,
+      "details": []
+    }
+  },
+  "page_errors": [],
+  "console_errors": [],
+  "external_requests": [],
+  "favicon_candidates": [
+    {
+      "href": "file:///Users/YumDaniil/Documents/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%AD%D0%BA%D0%BE%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%20Prism/Prism%20Site/versions/v5/favicon.svg",
+      "type": "image/svg+xml",
+      "local_path": "/Users/YumDaniil/Documents/Проект Экосистема Prism/Prism Site/versions/v5/favicon.svg",
+      "is_local_svg": true,
+      "matches_header_mark": true
+    }
+  ],
+  "verdict": "PASS",
+  "failed_checks": []
+}
