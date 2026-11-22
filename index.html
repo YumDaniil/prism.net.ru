@@ -474,20 +474,10 @@
             <li>SSL, security-заголовки, битые ссылки</li>
             <li>Мобильный скриншот, вес страницы</li>
           </ul>
-          <div class="project-card__actions">
-            <a class="project-card__link project-card__link--primary" href="https://prism.net.ru/projects/prism-preflight/" target="_blank" rel="noopener noreferrer">
-              <span>Открыть сайт</span>
-              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2h6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </a>
-            <a class="project-card__link" href="https://prism.net.ru/projects/prism-preflight/downloads/Prism-Preflight-macOS-0.4.zip" download>
-              <span>macOS 0.4</span>
-              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2V8a2 2 0 00-2-2h-3l-3-3-3 3H4v12a2 2 0 002 2h12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </a>
-            <a class="project-card__link project-card__link--disabled" href="#" aria-disabled="true">
-              <span>Windows</span>
-              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 4h12a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </a>
-          </div>
+          <button class="project-card__link project-card__open" type="button" data-project-open="preflight" aria-haspopup="dialog" aria-controls="project-modal" aria-expanded="false">
+            <span>Карточка проекта</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
         </div>
         <div class="project-card__visual" aria-hidden="true">
           <svg class="project-preview" viewBox="0 0 680 400" focusable="false">
