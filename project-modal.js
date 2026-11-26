@@ -228,8 +228,12 @@
       var link = document.createElement('a');
       link.className = 'project-modal__download-link';
       link.href = url;
-      if (platform !== 'web') link.setAttribute('download', '');
-      else link.target = '_blank';
+      if (platform !== 'web') {
+        link.setAttribute('download', url.split('/').pop().split('?')[0] || '');
+        link.type = 'application/zip';
+      } else {
+        link.target = '_blank';
+      }
       link.rel = 'noopener';
       var name = document.createElement('span');
       name.textContent = label.title;
@@ -262,9 +266,10 @@
     }
     note.textContent = 'Скачивание для ' + platform + ' начинается…';
     closeMenu(false);
+    var fileName = url.split('/').pop().split('?')[0] || (currentProject.title + '-' + platform + '.zip');
     var link = document.createElement('a');
     link.href = url;
-    link.download = '';
+    link.download = fileName;
     link.rel = 'noopener';
     document.body.appendChild(link);
     link.click();
