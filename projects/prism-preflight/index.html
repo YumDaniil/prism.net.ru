@@ -7,14 +7,6 @@
   <title>Prism Preflight — проверка сайта перед сдачей</title>
   <meta name="description" content="Прототип белого отчёта о проверке сайта перед сдачей клиенту.">
   <link rel="stylesheet" href="styles.css">
-  <style>
-    .downloads{max-width:1120px;margin:0 auto 22px;padding:0 24px;display:flex;gap:12px;flex-wrap:wrap}
-    .downloads a{display:flex;flex-direction:column;gap:3px;padding:13px 18px;border:1px solid rgba(240,238,231,.16);border-radius:12px;background:rgba(240,238,231,.04);color:inherit;text-decoration:none;min-width:190px;transition:border-color .18s,background .18s}
-    .downloads a:hover,.downloads a:focus-visible{border-color:#e8c486;background:rgba(232,196,134,.09)}
-    .downloads a span{font-weight:600;font-size:15px}
-    .downloads a small{font-size:12px;opacity:.65}
-    .downloads__note{width:100%;font-size:13px;opacity:.6;margin:2px 0 0}
-  </style>
 </head>
 <body>
   <div class="ambient" aria-hidden="true">
@@ -100,17 +92,6 @@
       </div>
     </aside>
 
-    <section class="downloads" aria-label="Скачать Prism Preflight">
-      <a href="downloads/Prism-Preflight-macOS-0.4.zip" download>
-        <span>macOS 0.4</span>
-        <small>zip · приложение .app</small>
-      </a>
-      <a href="downloads/Prism-Preflight-Windows-0.4.zip" download>
-        <span>Windows 0.4</span>
-        <small>zip · .exe + библиотеки</small>
-      </a>
-      <p class="downloads__note">Распакуйте архив целиком: на Windows файлы DLL должны лежать рядом с .exe. macOS: правый клик по приложению → «Открыть».</p>
-    </section>
 
     <main class="workspace" aria-label="Отчёт">
       <div class="workspace__toolbar">

@@ -172,7 +172,6 @@
       choice.hidden = !project.downloads || !project.downloads[platform];
     });
     if (downloadBlock) downloadBlock.hidden = !hasDownloads;
-    renderDownloads(project);
     demoButton.disabled = !hasDownloads;
     demoButton.setAttribute('aria-expanded', 'false');
     note.textContent = hasDownloads
@@ -207,43 +206,6 @@
   });
 
   if (closeButton) closeButton.addEventListener('click', closeProject);
-
-  var downloadMenu = document.getElementById('project-download-menu');
-  var downloadStack = document.getElementById('project-download-stack');
-
-  var downloadLabels = {
-    macOS: { title: 'macOS 0.4', meta: 'zip · Universal' },
-    Windows: { title: 'Windows 0.4', meta: 'zip · x64' },
-    web: { title: 'Веб-версия', meta: 'браузер' }
-  };
-
-  function renderDownloads(project) {
-    if (!downloadStack) return;
-    downloadStack.textContent = '';
-    if (!project || !project.downloads) return;
-    Object.keys(project.downloads).forEach(function (platform) {
-      var url = project.downloads[platform];
-      if (!url) return;
-      var label = downloadLabels[platform] || { title: platform, meta: '' };
-      var link = document.createElement('a');
-      link.className = 'project-modal__download-link';
-      link.href = url;
-      if (platform !== 'web') {
-        link.setAttribute('download', url.split('/').pop().split('?')[0] || '');
-        link.type = 'application/zip';
-      } else {
-        link.target = '_blank';
-      }
-      link.rel = 'noopener';
-      var name = document.createElement('span');
-      name.textContent = label.title;
-      var meta = document.createElement('small');
-      meta.textContent = label.meta;
-      link.appendChild(name);
-      link.appendChild(meta);
-      downloadStack.appendChild(link);
-    });
-  }
 
   demoButton.addEventListener('click', function () {
     if (menuOpen) closeMenu(true);
