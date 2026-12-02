@@ -70,6 +70,20 @@
           Windows: 'https://prism.net.ru/projects/prism-preflight/downloads/Prism-Preflight-Windows-0.4.zip',
           web: 'https://prism.net.ru/projects/prism-preflight/'
         }
+      },
+      lanwatch: {
+        index: '06',
+        kind: 'СЕТЬ',
+        status: 'Доступен',
+        title: 'Prism LanWatch',
+        description: 'Следите за устройствами в локальной сети. Prism LanWatch замечает новое подключение и сразу присылает системное уведомление — на macOS, на Windows или в браузере.',
+        features: ['Уведомления о новых устройствах', 'История подключений и отчёты', 'macOS, Windows и веб-версия'],
+        url: 'https://prism.net.ru/projects/prism-lanwatch/',
+        downloads: {
+          macOS: 'https://prism.net.ru/projects/prism-lanwatch/downloads/Prism-LanWatch-macOS-2.0.zip',
+          Windows: 'https://prism.net.ru/projects/prism-lanwatch/downloads/Prism-LanWatch-Windows-2.0.zip',
+          web: 'https://prism.net.ru/projects/prism-lanwatch/web/'
+        }
       }
     };
 

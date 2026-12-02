@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#070906" />
+  <meta name="description" content="Prism LanWatch — наблюдение за устройствами в локальной сети. Демонстрационная веб-версия." />
+  <title>Prism LanWatch — наблюдение за локальной сетью</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grid-veil" aria-hidden="true"></div>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+
+  <div class="page">
+
+    <!-- ── Шапка ─────────────────────────────────────────── -->
+    <header class="topbar">
+      <a class="brand" href="../../../" aria-label="Prism — на главный сайт">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M16 3 29 26H3Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+          <path d="M16 10.5 22.5 22h-13Z" fill="none" stroke="currentColor" stroke-width=".9" stroke-linejoin="round" opacity=".55" />
+          <path d="M16 9v15" stroke="currentColor" stroke-width=".9" opacity=".5" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-prism">Prism</span>
+          <span class="brand-sep">/</span>
+          <span class="brand-product">LanWatch</span>
+        </span>
+      </a>
+
+      <div class="topbar-right">
+        <span class="demo-badge" title="Интерфейс работает на демонстрационных данных, а не на реальном сканировании сети">
+          <span class="demo-dot" aria-hidden="true"></span>
+          демо-данные
+        </span>
+        <div class="link-state" id="linkState" data-state="idle">
+          <span class="link-led" aria-hidden="true"></span>
+          <span id="linkStateText">Наблюдение не запущено</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Вводная строка + панель управления ────────────── -->
+    <section class="panel controls" aria-labelledby="ctrlTitle">
+      <div class="controls-intro">
+        <p class="eyebrow">Локальная сеть</p>
+        <h1 id="ctrlTitle">Следите за устройствами<br /><em>в своей сети.</em></h1>
+        <p class="lede">
+          Сканирование подсети, список активных устройств и отчёт каждые несколько минут.
+          Всё — в одном спокойном экране.
+        </p>
+        <div class="mode-note">
+          <span class="mode-key">режим</span>
+          <span id="modeLabel">демонстрация</span>
+        </div>
+      </div>
+
+      <div class="controls-main">
+        <div class="ctrl-row ctrl-buttons">
+          <button type="button" class="btn btn-primary" id="startBtn">
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="12" height="12"><path d="M4 2.5v11L13 8Z" fill="currentColor" /></svg>
+            </span>
+            <span class="btn-label">Начать сканирование</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="stopBtn" disabled>
+            <span class="btn-icon square" aria-hidden="true"></span>
+            <span class="btn-label">Остановить</span>
+          </button>
+        </div>
+
+        <div class="ctrl-row ctrl-interval">
+          <label class="field" for="intervalInput">
+            <span class="field-label">Интервал отчёта</span>
+            <span class="field-input">
+              <input type="number" id="intervalInput" min="1" max="240" step="1" value="5" inputmode="numeric" />
+              <span class="field-unit">мин</span>
+            </span>
+          </label>
+          <div class="quick-pill" role="group" aria-label="Быстрый выбор интервала">
+            <button type="button" class="pill" data-interval="1">1</button>
+            <button type="button" class="pill is-active" data-interval="5">5</button>
+            <button type="button" class="pill" data-interval="15">15</button>
+            <button type="button" class="pill" data-interval="60">60</button>
+          </div>
+        </div>
+
+        <div class="ctrl-row ctrl-next">
+          <span class="meta-label">Следующий отчёт</span>
+          <span class="meta-value" id="nextReport">—</span>
+        </div>
+
+        <!-- Уведомления браузера -->
+        <div class="notify-block" id="notifyPanel" data-permission="notDetermined" aria-labelledby="notifyTitle">
+          <div class="notify-head">
+            <span class="field-label" id="notifyTitle">Уведомления</span>
+            <span class="notify-status" id="notifyStatus">не запрошены</span>
+          </div>
+          <p class="notify-text">
+            Отчёт автоматического скана — всплывающим уведомлением браузера.
+            Разрешение спрашивается только по нажатию кнопки.
+          </p>
+          <button type="button" class="btn btn-ghost btn-notify" id="notifyAsk">Разрешить уведомления</button>
+          <p class="notify-text" id="notifyNote" hidden>
+            Уведомления приходят, пока вкладка открыта. При закрытой вкладке
+            отчёты остаются только в истории на странице.
+          </p>
+          <p class="notify-text notify-text--warn" id="notifyDeniedHint" hidden>
+            Уведомления заблокированы в настройках браузера для этого сайта.
+            Включите их в разрешениях сайта, затем нажмите «Запросить снова».
+            Пока вкладка открыта, отчёты всё равно видны в истории.
+          </p>
+        </div>
+      </div>
+
+      <div class="scan-progress" id="scanProgress" aria-hidden="true">
+        <span class="scan-bar" id="scanBar"></span>
+      </div>
+    </section>
+
+    <!-- ── Метрики ───────────────────────────────────────── -->
+    <section class="metrics" aria-label="Сводка по сети">
+      <article class="metric">
+        <p class="metric-label">Устройств онлайн</p>
+        <p class="metric-value" id="mOnline">—</p>
+        <p class="metric-sub"><span id="mOnlineSub">ожидание первого скана</span></p>
+      </article>
+      <article class="metric">
+        <p class="metric-label">Новых за сеанс</p>
+        <p class="metric-value" id="mNew">—</p>
+        <p class="metric-sub"><span id="mNewSub">появятся после скана</span></p>
+      </article>
+      <article class="metric">
+        <p class="metric-label">Пропало</p>
+        <p class="metric-value tone-muted" id="mLost">—</p>
+        <p class="metric-sub"><span id="mLostSub">устройства без ответа</span></p>
+      </article>
+      <article class="metric">
+        <p class="metric-label">Последний скан</p>
+        <p class="metric-value metric-value--small" id="mLast">—</p>
+        <p class="metric-sub"><span id="mLastSub">сканов пока нет</span></p>
+      </article>
+    </section>
+
+    <!-- ── Устройства ────────────────────────────────────── -->
+    <section class="panel devices" aria-labelledby="devTitle">
+      <div class="panel-head">
+        <div>
+          <h2 id="devTitle">Устройства</h2>
+          <p class="panel-sub" id="devSummary">Список пуст — начните сканирование.</p>
+        </div>
+
+        <div class="dev-tools">
+          <div class="search">
+            <svg class="search-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.3" />
+              <path d="m10.6 10.6 3.2 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+            </svg>
+            <input type="search" id="searchInput" placeholder="Поиск по имени, IP или MAC" aria-label="Поиск устройств" autocomplete="off" />
+          </div>
+          <div class="segmented" role="group" aria-label="Фильтр по статусу">
+            <button type="button" class="seg is-active" data-filter="all">Все</button>
+            <button type="button" class="seg" data-filter="online">Онлайн</button>
+            <button type="button" class="seg" data-filter="offline">Офлайн</button>
+            <button type="button" class="seg" data-filter="new">Новые</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="dev-table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-device">Устройство</th>
+              <th scope="col" class="col-ip">IP-адрес</th>
+              <th scope="col" class="col-mac">MAC</th>
+              <th scope="col" class="col-status">Статус</th>
+              <th scope="col" class="col-seen">Активность</th>
+            </tr>
+          </thead>
+          <tbody id="deviceBody">
+            <tr class="placeholder-row">
+              <td colspan="5">Здесь появится список устройств.</td>
+            </tr>
+          </tbody>
+        </table>
+        <ul class="dev-cards" id="deviceCards" aria-live="polite"></ul>
+      </div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <p class="empty-title">Ничего не нашлось</p>
+        <p class="empty-text">Измените запрос или снимите фильтр.</p>
+      </div>
+    </section>
+
+    <!-- ── Отчёты ────────────────────────────────────────── -->
+    <section class="reports-grid">
+      <div class="panel reports" aria-labelledby="histTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="histTitle">История отчётов</h2>
+            <p class="panel-sub" id="histSub">Отчёты формируются по интервалу.</p>
+          </div>
+          <button type="button" class="btn btn-quiet btn-small" id="clearHistory">Очистить</button>
+        </div>
+        <ol class="hist-list" id="histList">
+          <li class="hist-empty">Пока ни одного отчёта.</li>
+        </ol>
+      </div>
+
+      <div class="panel report-view" aria-labelledby="repTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="repTitle">Последний отчёт</h2>
+            <p class="panel-sub" id="repTime">Время не указано.</p>
+          </div>
+        </div>
+        <pre class="report-text" id="reportText">Отчёта пока нет. Запустите сканирование, и здесь появится сводка.</pre>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>
+        <span class="foot-brand">Prism LanWatch</span> · веб-версия.
+        Данные в этом интерфейсе <strong>демонстрационные</strong>: браузер не может
+        самостоятельно опрашивать сеть. Подключение к реальному сканеру — через бэкенд.
+        Уведомления работают, <strong>только пока вкладка открыта</strong>: это обычный
+        Notification API, без серверного Web Push.
+      </p>
+      <p class="foot-meta"><span id="footClock">—</span></p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

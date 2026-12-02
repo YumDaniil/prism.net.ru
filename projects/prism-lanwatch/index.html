@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0a">
+  <meta name="description" content="Prism LanWatch — узнавайте о новых устройствах в своей локальной сети сразу. Уведомления, история подключений, отчёты. macOS, Windows и веб-версия.">
+  <title>Prism LanWatch — кто в вашей сети</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0c09;
+      --panel: #111410;
+      --panel-soft: #171a15;
+      --ink: #f3f0e7;
+      --muted: #b8b3a6;
+      --quiet: #969188;
+      --amber: #e8c486;
+      --amber-bright: #f2d7a2;
+      --teal: #9bc5be;
+      --peach: #df9b83;
+      --line: rgb(241 237 225 / 12%);
+      --line-strong: rgb(241 237 225 / 24%);
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Avenir Next", "Segoe UI", Arial, sans-serif;
+      --mono: "SFMono-Regular", "SF Mono", Consolas, monospace;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--bg); }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: clip;
+      background:
+        radial-gradient(circle at 8% -8%, rgb(232 196 134 / 9%), transparent 32rem),
+        radial-gradient(circle at 92% 10%, rgb(155 197 190 / 6%), transparent 30rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 26px 0 52px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 30px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand__mark {
+      display: grid; place-items: center; width: 38px; height: 38px;
+      border: 1px solid rgb(232 196 134 / 42%); border-radius: 50%;
+      color: var(--amber); font-family: var(--serif); font-size: 19px; font-style: italic;
+      background: rgb(232 196 134 / 8%);
+    }
+    .brand__name { font-family: var(--serif); font-size: 17px; letter-spacing: .06em; }
+    .brand__name span { color: var(--amber); font-style: italic; }
+    .back { color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .08em; text-decoration: none; }
+    .back:hover { color: var(--amber); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr); gap: 56px; align-items: center; padding: 54px 0 60px; }
+    .eyebrow { margin: 0 0 14px; color: var(--amber); font-family: var(--mono); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: var(--serif); font-size: clamp(46px, 7vw, 82px); font-weight: 400; line-height: .95; letter-spacing: -.045em; }
+    h1 em { color: var(--amber); font-weight: 400; }
+    .lead { max-width: 520px; margin: 22px 0 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; }
+    .button {
+      display: inline-flex; align-items: center; gap: 9px; min-height: 44px;
+      padding: 11px 15px; border: 1px solid var(--line); border-radius: 9px;
+      color: var(--muted); background: var(--panel); text-decoration: none;
+      font-family: var(--sans); font-size: 12px; transition: transform .2s, border-color .2s;
+    }
+    .button:hover { transform: translateY(-1px); border-color: var(--line-strong); }
+    .button--primary { border-color: transparent; color: #26140f; background: linear-gradient(135deg, var(--amber), var(--amber-bright)); font-weight: 600; }
+    .button--web { border-color: rgb(155 197 190 / 38%); color: var(--teal); background: rgb(155 197 190 / 8%); }
+    .button--web:hover { border-color: rgb(155 197 190 / 70%); }
+    .meta { margin: 17px 0 0; color: var(--quiet); font-family: var(--mono); font-size: 9px; line-height: 1.7; }
+    .mock {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 18px;
+      background: var(--panel); box-shadow: 0 28px 80px rgb(0 0 0 / 28%);
+    }
+    .mock__bar { display: flex; align-items: center; gap: 5px; padding: 13px 15px; border-bottom: 1px solid var(--line); }
+    .mock__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+    .mock__dot:first-child { background: var(--peach); }
+    .mock__dot:nth-child(2) { background: var(--amber); }
+    .mock__dot:nth-child(3) { background: var(--teal); }
+    .mock__label { margin-left: 8px; color: var(--quiet); font-family: var(--mono); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+    .mock__body { padding: 16px; }
+    .mock__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .mock__title { font-family: var(--serif); font-size: 20px; }
+    .mock__count { color: var(--teal); font-family: var(--mono); font-size: 9px; }
+    .device { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 9px; border-top: 1px solid var(--line); }
+    .device__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+    .device__dot--new { background: var(--amber); box-shadow: 0 0 0 3px rgb(232 196 134 / 16%); }
+    .device__dot--gone { background: var(--peach); }
+    .device__name { font-size: 11px; }
+    .device__name em { color: var(--quiet); font-style: normal; font-family: var(--mono); font-size: 9px; }
+    .device__time { color: var(--quiet); font-family: var(--mono); font-size: 9px; }
+    .mock__note { margin: 12px 0 0; padding: 10px; border: 1px solid rgb(232 196 134 / 22%); border-radius: 7px; color: var(--amber); background: rgb(232 196 134 / 6%); font-family: var(--mono); font-size: 8px; letter-spacing: .04em; }
+    .section { padding: 40px 0 0; border-top: 1px solid var(--line); }
+    .section__title { margin: 0 0 18px; font-family: var(--serif); font-size: 34px; font-weight: 400; letter-spacing: -.025em; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .card { padding: 18px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); }
+    .card__num { color: var(--amber); font-family: var(--mono); font-size: 9px; }
+    .card__title { margin: 11px 0 6px; font-size: 13px; font-weight: 600; }
+    .card__text { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+
+    /* Три пути установки — равнозначные блоки, а не один главный */
+    .paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+    .path {
+      display: flex; flex-direction: column; gap: 10px; padding: 20px;
+      border: 1px solid var(--line); border-radius: 14px; background: var(--panel);
+      transition: border-color .2s, transform .2s var(--ease);
+    }
+    .path:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+    .path--app { border-color: rgb(232 196 134 / 26%); background: rgb(232 196 134 / 5%); }
+    .path--web { border-color: rgb(155 197 190 / 26%); background: rgb(155 197 190 / 5%); }
+    .path__os { color: var(--quiet); font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .path--app .path__os { color: var(--amber); }
+    .path--web .path__os { color: var(--teal); }
+    .path__title { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 400; }
+    .path__text { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .path__link {
+      margin-top: auto; display: inline-flex; align-items: center; gap: 7px;
+      color: var(--amber); font-family: var(--mono); font-size: 10px; letter-spacing: .06em;
+      text-decoration: none;
+    }
+    .path--web .path__link { color: var(--teal); }
+    .path__link:hover { text-decoration: underline; }
+    .path__note { color: var(--quiet); font-family: var(--mono); font-size: 8px; line-height: 1.6; }
+
+    .download { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 28px; padding: 22px; border: 1px solid rgb(232 196 134 / 28%); border-radius: 14px; background: rgb(232 196 134 / 6%); }
+    .download__title { margin: 0 0 4px; font-family: var(--serif); font-size: 24px; font-weight: 400; }
+    .download__text { margin: 0; color: var(--muted); font-size: 11px; }
+    .honest { margin-top: 28px; padding: 18px 20px; border-left: 2px solid rgb(155 197 190 / 40%); background: rgb(155 197 190 / 4%); border-radius: 0 10px 10px 0; }
+    .honest__title { margin: 0 0 8px; font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+    .honest p { margin: 0 0 8px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .honest p:last-child { margin-bottom: 0; }
+    .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 42px; padding-top: 17px; border-top: 1px solid var(--line); color: var(--quiet); font-family: var(--mono); font-size: 8px; }
+    .footer a { color: var(--muted); text-decoration: none; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 34px; }
+      .grid, .paths { grid-template-columns: 1fr; }
+      .page { width: min(100% - 28px, 680px); }
+      .topbar { padding-bottom: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="../../" aria-label="Prism — на главную">
+        <span class="brand__mark" aria-hidden="true">P</span>
+        <span class="brand__name">PRISM <span>/ LanWatch</span></span>
+      </a>
+      <a class="back" href="../../#projects">← Все проекты</a>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Prism LanWatch · Версия 2.0</p>
+        <h1 id="page-title">Кто-то подключился<br><em>к вашей сети?</em></h1>
+        <p class="lead">Prism LanWatch смотрит на устройства в вашей локальной сети и сообщает, когда появляется новое. Через уведомление, прямо на рабочем столе — без открытой вкладки и без облака.</p>
+        <div class="actions">
+          <a class="button button--primary" href="./downloads/Prism-LanWatch-macOS-2.0.zip" download>
+            Скачать для macOS <span aria-hidden="true">↓</span>
+          </a>
+          <a class="button" href="./downloads/Prism-LanWatch-Windows-2.0.zip" download>
+            Скачать для Windows <span aria-hidden="true">↓</span>
+          </a>
+          <a class="button button--web" href="./web/">
+            Открыть веб-версию <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p class="meta">macOS 12+ · ZIP · 2,6 МБ · универсальная сборка<br>Windows 10/11 x64 · ZIP · 6,4 МБ · .exe внутри<br>Веб-версия работает в браузере, ничего не устанавливает.</p>
+      </div>
+
+      <aside class="mock" aria-label="Как выглядит список устройств в Prism LanWatch">
+        <div class="mock__bar" aria-hidden="true">
+          <span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span>
+          <span class="mock__label">PRISM / LANWATCH</span>
+        </div>
+        <div class="mock__body">
+          <div class="mock__head">
+            <span class="mock__title">Устройства в сети</span>
+            <span class="mock__count">12 устройств</span>
+          </div>
+          <div class="device">
+            <span class="device__dot" aria-hidden="true"></span>
+            <span class="device__name">Маршрутизатор <em>192.168.1.1</em></span>
+            <span class="device__time">с 09:14</span>
+          </div>
+          <div class="device">
+            <span class="device__dot device__dot--new" aria-hidden="true"></span>
+            <span class="device__name">Телефон <em>192.168.1.42</em></span>
+            <span class="device__time">только что</span>
+          </div>
+          <div class="device">
+            <span class="device__dot" aria-hidden="true"></span>
+            <span class="device__name">Ноутбук <em>192.168.1.17</em></span>
+            <span class="device__time">с 08:02</span>
+          </div>
+          <div class="device">
+            <span class="device__dot device__dot--gone" aria-hidden="true"></span>
+            <span class="device__name">Телевизор <em>192.168.1.33</em></span>
+            <span class="device__time">ушёл</span>
+          </div>
+          <p class="mock__note">УВЕДОМЛЕНИЕ · НОВОЕ УСТРОЙСТВО В СЕТИ</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" aria-labelledby="features-title">
+      <h2 class="section__title" id="features-title">Что делает LanWatch</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="card__num">01</span>
+          <h3 class="card__title">Замечает новое</h3>
+          <p class="card__text">Сравнивает список устройств с прошлым сканированием и отдельно выделяет тех, кто появился впервые.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">02</span>
+          <h3 class="card__title">Сообщает сразу</h3>
+          <p class="card__text">Системное уведомление на рабочем столе: новое, знакомое или ушедшее устройство. Видно, не открывая приложение.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">03</span>
+          <h3 class="card__title">Считает отчёты</h3>
+          <p class="card__text">Настраивает интервал отчётов и показывает ленту событий — кто приходил и когда.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="paths-title" style="margin-top:40px;">
+      <h2 class="section__title" id="paths-title">Три способа пользоваться</h2>
+      <div class="paths">
+        <article class="path path--app">
+          <span class="path__os">macOS</span>
+          <h3 class="path__title">Приложение</h3>
+          <p class="path__text">Универсальная сборка для Apple Silicon и Intel. Живёт в строке меню и присылает системные уведомления.</p>
+          <a class="path__link" href="./downloads/Prism-LanWatch-macOS-2.0.zip" download>СКАЧАТЬ .APP ↓</a>
+          <span class="path__note">Первый запуск: правый клик → «Открыть»</span>
+        </article>
+        <article class="path path--app">
+          <span class="path__os">Windows</span>
+          <h3 class="path__title">Приложение</h3>
+          <p class="path__text">Сборка для Windows 10 и 11, 64 бита. Требуется установленный .NET 8 Desktop Runtime.</p>
+          <a class="path__link" href="./downloads/Prism-LanWatch-Windows-2.0.zip" download>СКАЧАТЬ .EXE ↓</a>
+          <span class="path__note">SmartScreen может попросить подтверждение</span>
+        </article>
+        <article class="path path--web">
+          <span class="path__os">Браузер</span>
+          <h3 class="path__title">Веб-версия</h3>
+          <p class="path__text">Открывается сразу, без установки. Показывает, как работает LanWatch, на демонстрационных данных.</p>
+          <a class="path__link" href="./web/">ОТКРЫТЬ →</a>
+          <span class="path__note">Демо: реальная сеть не сканируется</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="download" aria-labelledby="download-title">
+      <div>
+        <h2 class="download__title" id="download-title">Prism LanWatch для macOS и Windows</h2>
+        <p class="download__text">Версия 2.0 · macOS: .app в ZIP · Windows: .exe в ZIP.</p>
+      </div>
+      <div class="actions" style="margin-top:0;">
+        <a class="button button--primary" href="./downloads/Prism-LanWatch-macOS-2.0.zip" download>macOS <span aria-hidden="true">↓</span></a>
+        <a class="button" href="./downloads/Prism-LanWatch-Windows-2.0.zip" download>Windows <span aria-hidden="true">↓</span></a>
+        <a class="button button--web" href="./web/">Веб-версия <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="honest" aria-labelledby="honest-title">
+      <h3 class="honest__title" id="honest-title">Честно о сборках</h3>
+      <p>Приложения не нотарифицированы Apple и не подписаны для Windows. Поэтому macOS при первом запуске попросит открыть через правый клик, а Windows покажет обычное предупреждение SmartScreen.</p>
+      <p>Системные уведомления на macOS требуют подписи сертификатом Apple. В этой beta-сборке они работают, но при обновлении сборки система может запросить разрешение заново.</p>
+      <p>Веб-версия показывает интерфейс на демонстрационных данных: браузер не может сканировать локальную сеть, поэтому это знакомство с программой, а не рабочее сканирование.</p>
+    </section>
+
+    <footer class="footer">
+      <span>Prism LanWatch · 2.0 · 28.11.2026</span>
+      <a href="../../">prism.net.ru</a>
+      <span>Сканирование в локальной сети · без аккаунта</span>
+    </footer>
+  </main>
+</body>
+</html>
