@@ -84,6 +84,19 @@
           Windows: 'https://prism.net.ru/projects/prism-lanwatch/downloads/Prism-LanWatch-Windows-2.0.zip',
           web: 'https://prism.net.ru/projects/prism-lanwatch/web/'
         }
+      },
+      timeline: {
+        index: '07',
+        kind: 'ВРЕМЯ',
+        status: 'Доступен',
+        title: 'Prism Timeline',
+        description: 'Приложение живёт в строке меню и в фоне записывает, сколько длился день с включённым экраном и какое приложение было открыто. День выглядит как карта по часам, неделя собирается в отдельный экран.',
+        features: ['Дорожки по часам и линия «сейчас»', 'Неделя: ритм, переключения, самое частое', 'macOS и Windows, данные только локально', 'Без разрешений и без облака'],
+        url: 'https://prism.net.ru/projects/prism-timeline/',
+        downloads: {
+          macOS: 'https://prism.net.ru/projects/prism-timeline/downloads/Prism-Timeline-macOS-1.0.zip',
+          Windows: 'https://prism.net.ru/projects/prism-timeline/downloads/Prism-Timeline-Windows-1.0.zip'
+        }
       }
     };
 

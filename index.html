@@ -603,6 +603,95 @@
         </div>
         <span class="project-card__coordinate" aria-hidden="true">PRISM / 06</span>
       </article>
+      <article class="project-card" data-reveal aria-labelledby="project-timeline-title">
+        <div class="project-card__copy">
+          <div class="project-card__meta">
+            <span class="project-card__number"><span>07</span> / ВРЕМЯ</span>
+            <span class="project-card__status"><span class="project-card__status-dot" aria-hidden="true"></span>Доступен</span>
+          </div>
+          <h3 class="project-card__title" id="project-timeline-title">Prism Timeline</h3>
+          <p class="project-card__description">Приложение живёт в строке меню и в фоне записывает, сколько длился день с включённым экраном и какое приложение было открыто. День выглядит как карта по часам, неделя собирается в отдельный экран.</p>
+          <ul class="project-card__features" aria-label="Возможности проекта">
+            <li>Дорожки по часам и линия «сейчас»</li>
+            <li>Неделя: ритм, переключения, самое частое</li>
+            <li>macOS и Windows, данные только локально</li>
+          </ul>
+          <button class="project-card__link project-card__open" type="button" data-project-open="timeline" aria-haspopup="dialog" aria-controls="project-modal" aria-expanded="false">
+            <span>Карточка проекта</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </div>
+        <div class="project-card__visual" aria-hidden="true">
+          <svg class="project-preview" viewBox="0 0 680 400" focusable="false">
+            <defs>
+              <linearGradient id="timeline-panel" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1b1d17" />
+                <stop offset="1" stop-color="#11130f" />
+              </linearGradient>
+            </defs>
+            <rect x="1" y="1" width="678" height="398" fill="#141512" stroke="rgba(240,238,231,.24)" />
+            <path d="M1 49.5H679" stroke="rgba(240,238,231,.15)" />
+            <text x="25" y="32" fill="#a9c6c3" font-size="11" letter-spacing="2.2">PRISM / TIMELINE</text>
+            <circle cx="635" cy="25" r="3" fill="#e8c486" opacity=".75" />
+            <circle cx="650" cy="25" r="3" fill="#a9c6c3" opacity=".65" />
+            <circle cx="665" cy="25" r="3" fill="#d89a88" opacity=".65" />
+
+            <rect x="22" y="70" width="176" height="282" fill="url(#timeline-panel)" stroke="rgba(240,238,231,.14)" />
+            <text x="40" y="96" fill="#a09f96" font-size="9" letter-spacing="1.6">ВРЕМЯ НА ЭКРАНЕ</text>
+            <circle cx="110" cy="168" r="46" fill="none" stroke="rgba(240,238,231,.12)" stroke-width="7" />
+            <path d="M110 122a46 46 0 0 1 42 64" fill="none" stroke="#e8c486" stroke-width="7" stroke-linecap="round" />
+            <text x="110" y="172" text-anchor="middle" fill="#f0eee7" font-size="21" font-family="Georgia, serif">6:40</text>
+            <text x="110" y="188" text-anchor="middle" fill="#a09f96" font-size="8">с 9:12</text>
+            <path d="M40 232H180" stroke="rgba(240,238,231,.12)" />
+            <text x="40" y="256" fill="#a09f96" font-size="9" letter-spacing="1.4">ПРИЛОЖЕНИЙ</text>
+            <text x="40" y="286" fill="#f0eee7" font-size="26" font-family="Georgia, serif">12</text>
+            <text x="40" y="330" fill="#a09f96" font-size="8" letter-spacing="1.1">ЛОКАЛЬНО · БЕЗ ОБЛАКА</text>
+
+            <rect x="214" y="70" width="444" height="282" fill="url(#timeline-panel)" stroke="rgba(240,238,231,.14)" />
+            <text x="234" y="96" fill="#a09f96" font-size="9" letter-spacing="1.6">АКТИВНОСТЬ</text>
+            <text x="638" y="96" text-anchor="end" fill="#a09f96" font-size="8">сводка дня</text>
+            <text x="234" y="118" fill="#a09f96" font-size="7">09:00</text>
+            <text x="336" y="118" fill="#a09f96" font-size="7">13:00</text>
+            <text x="438" y="118" fill="#a09f96" font-size="7">17:00</text>
+            <text x="540" y="118" fill="#a09f96" font-size="7">21:00</text>
+            <path d="M234 128H638" stroke="rgba(240,238,231,.1)" />
+
+            <rect x="234" y="140" width="130" height="14" rx="3" fill="#c9ad7c" opacity=".85" />
+            <rect x="234" y="140" width="4" height="14" rx="2" fill="#e8d6ab" />
+            <rect x="392" y="140" width="104" height="14" rx="3" fill="#c9ad7c" opacity=".85" />
+            <rect x="392" y="140" width="4" height="14" rx="2" fill="#e8d6ab" />
+            <rect x="234" y="164" width="168" height="14" rx="3" fill="#6f8a83" opacity=".8" />
+            <rect x="234" y="164" width="4" height="14" rx="2" fill="#9bc5be" />
+            <rect x="430" y="164" width="96" height="14" rx="3" fill="#6f8a83" opacity=".8" />
+            <rect x="430" y="164" width="4" height="14" rx="2" fill="#9bc5be" />
+            <rect x="268" y="188" width="212" height="14" rx="3" fill="#c9ad7c" opacity=".85" />
+            <rect x="268" y="188" width="4" height="14" rx="2" fill="#e8d6ab" />
+            <rect x="512" y="188" width="86" height="14" rx="3" fill="#c9ad7c" opacity=".85" />
+            <rect x="512" y="188" width="4" height="14" rx="2" fill="#e8d6ab" />
+            <rect x="234" y="212" width="76" height="14" rx="3" fill="#6f8a83" opacity=".8" />
+            <rect x="330" y="212" width="188" height="14" rx="3" fill="#6f8a83" opacity=".8" />
+            <rect x="330" y="212" width="4" height="14" rx="2" fill="#9bc5be" />
+            <rect x="234" y="236" width="150" height="14" rx="3" fill="#c9ad7c" opacity=".85" />
+            <rect x="234" y="236" width="4" height="14" rx="2" fill="#e8d6ab" />
+            <rect x="406" y="236" width="132" height="14" rx="3" fill="#6f8a83" opacity=".8" />
+            <rect x="406" y="236" width="4" height="14" rx="2" fill="#9bc5be" />
+            <rect x="234" y="260" width="108" height="14" rx="3" fill="#c9ad7c" opacity=".85" />
+            <rect x="234" y="260" width="4" height="14" rx="2" fill="#e8d6ab" />
+            <rect x="364" y="260" width="164" height="14" rx="3" fill="#c9ad7c" opacity=".85" />
+            <rect x="364" y="260" width="4" height="14" rx="2" fill="#e8d6ab" />
+            <rect x="234" y="284" width="196" height="14" rx="3" fill="#6f8a83" opacity=".8" />
+            <rect x="234" y="284" width="4" height="14" rx="2" fill="#9bc5be" />
+            <rect x="452" y="284" width="118" height="14" rx="3" fill="#c9ad7c" opacity=".85" />
+            <rect x="452" y="284" width="4" height="14" rx="2" fill="#e8d6ab" />
+
+            <path d="M498 128V318" stroke="#e8c486" stroke-width="1.4" opacity=".9" />
+            <circle cx="498" cy="128" r="3.4" fill="#e8c486" />
+            <text x="504" y="332" fill="#e8c486" font-size="8" letter-spacing="1.2">сейчас</text>
+            <text x="234" y="332" fill="#a09f96" font-size="8" letter-spacing="1.1">ДАННЫЕ НА ЭТОМ УСТРОЙСТВЕ</text>
+          </svg>
+        </div>
+        <span class="project-card__coordinate" aria-hidden="true">PRISM / 07</span>
+      </article>
     </section>
 
     <section class="youtube section" id="youtube" aria-labelledby="youtube-title">

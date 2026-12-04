@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0a">
+  <meta name="description" content="Prism Timeline — в фоне записывает время с включённым экраном и активное приложение. Экран дня с дорожками по часам и экран недели. macOS и Windows, данные только на компьютере.">
+  <title>Prism Timeline — сколько экран был включён</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0c09;
+      --panel: #111410;
+      --panel-soft: #171a15;
+      --ink: #f3f0e7;
+      --muted: #b8b3a6;
+      --quiet: #969188;
+      --amber: #e8c486;
+      --amber-bright: #f2d7a2;
+      --teal: #9bc5be;
+      --peach: #df9b83;
+      --line: rgb(241 237 225 / 12%);
+      --line-strong: rgb(241 237 225 / 24%);
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Avenir Next", "Segoe UI", Arial, sans-serif;
+      --mono: "SFMono-Regular", "SF Mono", Consolas, monospace;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--bg); }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: clip;
+      background:
+        radial-gradient(circle at 8% -8%, rgb(232 196 134 / 9%), transparent 32rem),
+        radial-gradient(circle at 92% 10%, rgb(155 197 190 / 6%), transparent 30rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 26px 0 52px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 30px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand__mark {
+      display: grid; place-items: center; width: 38px; height: 38px;
+      border: 1px solid rgb(232 196 134 / 42%); border-radius: 50%;
+      color: var(--amber); font-family: var(--serif); font-size: 19px; font-style: italic;
+      background: rgb(232 196 134 / 8%);
+    }
+    .brand__name { font-family: var(--serif); font-size: 17px; letter-spacing: .06em; }
+    .brand__name span { color: var(--amber); font-style: italic; }
+    .back { color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .08em; text-decoration: none; }
+    .back:hover { color: var(--amber); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr); gap: 56px; align-items: center; padding: 54px 0 60px; }
+    .eyebrow { margin: 0 0 14px; color: var(--amber); font-family: var(--mono); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: var(--serif); font-size: clamp(46px, 7vw, 82px); font-weight: 400; line-height: .95; letter-spacing: -.045em; }
+    h1 em { color: var(--amber); font-weight: 400; }
+    .lead { max-width: 520px; margin: 22px 0 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; }
+    .button {
+      display: inline-flex; align-items: center; gap: 9px; min-height: 44px;
+      padding: 11px 15px; border: 1px solid var(--line); border-radius: 9px;
+      color: var(--muted); background: var(--panel); text-decoration: none;
+      font-family: var(--sans); font-size: 12px; transition: transform .2s, border-color .2s;
+    }
+    .button:hover { transform: translateY(-1px); border-color: var(--line-strong); }
+    .button--primary { border-color: transparent; color: #26140f; background: linear-gradient(135deg, var(--amber), var(--amber-bright)); font-weight: 600; }
+    .button--teal { border-color: rgb(155 197 190 / 38%); color: var(--teal); background: rgb(155 197 190 / 8%); }
+    .button--teal:hover { border-color: rgb(155 197 190 / 70%); }
+    .meta { margin: 17px 0 0; color: var(--quiet); font-family: var(--mono); font-size: 9px; line-height: 1.7; }
+    .mock {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 18px;
+      background: var(--panel); box-shadow: 0 28px 80px rgb(0 0 0 / 28%);
+    }
+    .mock__bar { display: flex; align-items: center; gap: 5px; padding: 13px 15px; border-bottom: 1px solid var(--line); }
+    .mock__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+    .mock__dot:first-child { background: var(--peach); }
+    .mock__dot:nth-child(2) { background: var(--amber); }
+    .mock__dot:nth-child(3) { background: var(--teal); }
+    .mock__label { margin-left: 8px; color: var(--quiet); font-family: var(--mono); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+    .mock__body { padding: 16px; }
+    .mock__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+    .mock__title { font-family: var(--serif); font-size: 20px; }
+    .mock__count { color: var(--teal); font-family: var(--mono); font-size: 9px; }
+    .mock__sub { margin: 0 0 12px; color: var(--quiet); font-family: var(--mono); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+    .mock__note { margin: 12px 0 0; padding: 10px; border: 1px solid rgb(232 196 134 / 22%); border-radius: 7px; color: var(--amber); background: rgb(232 196 134 / 6%); font-family: var(--mono); font-size: 8px; letter-spacing: .04em; }
+    .section { padding: 40px 0 0; border-top: 1px solid var(--line); }
+    .section__title { margin: 0 0 18px; font-family: var(--serif); font-size: 34px; font-weight: 400; letter-spacing: -.025em; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .card { padding: 18px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); }
+    .card__num { color: var(--amber); font-family: var(--mono); font-size: 9px; }
+    .card__title { margin: 11px 0 6px; font-size: 13px; font-weight: 600; }
+    .card__text { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+
+    /* Иллюстрация интерфейса дня */
+    .figure {
+      margin-top: 28px; padding: 14px; border: 1px solid var(--line); border-radius: 16px;
+      background: var(--panel); overflow: hidden;
+    }
+    .figure__bar { display: flex; align-items: center; gap: 5px; padding: 0 4px 12px; }
+    .figure__label { margin-left: 8px; color: var(--quiet); font-family: var(--mono); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+    .figure svg { display: block; width: 100%; height: auto; }
+    .figure__caption { margin: 12px 4px 2px; color: var(--quiet); font-family: var(--mono); font-size: 8px; line-height: 1.6; letter-spacing: .04em; }
+
+    /* Две платформы — равнозначные блоки */
+    .paths { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 28px; }
+    .path {
+      display: flex; flex-direction: column; gap: 10px; padding: 20px;
+      border: 1px solid var(--line); border-radius: 14px; background: var(--panel);
+      transition: border-color .2s, transform .2s var(--ease);
+    }
+    .path:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+    .path--app { border-color: rgb(232 196 134 / 26%); background: rgb(232 196 134 / 5%); }
+    .path__os { color: var(--quiet); font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .path--app .path__os { color: var(--amber); }
+    .path__title { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 400; }
+    .path__text { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .path__link {
+      margin-top: auto; display: inline-flex; align-items: center; gap: 7px;
+      color: var(--amber); font-family: var(--mono); font-size: 10px; letter-spacing: .06em;
+      text-decoration: none;
+    }
+    .path__link:hover { text-decoration: underline; }
+    .path__note { color: var(--quiet); font-family: var(--mono); font-size: 8px; line-height: 1.6; }
+
+    .download { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 28px; padding: 22px; border: 1px solid rgb(232 196 134 / 28%); border-radius: 14px; background: rgb(232 196 134 / 6%); }
+    .download__title { margin: 0 0 4px; font-family: var(--serif); font-size: 24px; font-weight: 400; }
+    .download__text { margin: 0; color: var(--muted); font-size: 11px; }
+    .honest { margin-top: 28px; padding: 18px 20px; border-left: 2px solid rgb(155 197 190 / 40%); background: rgb(155 197 190 / 4%); border-radius: 0 10px 10px 0; }
+    .honest__title { margin: 0 0 8px; font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+    .honest p { margin: 0 0 8px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .honest p:last-child { margin-bottom: 0; }
+    .tag {
+      display: inline-block; margin-left: 6px; padding: 1px 6px; border: 1px solid rgb(232 196 134 / 38%);
+      border-radius: 999px; color: var(--amber); font-family: var(--mono); font-size: 8px;
+      letter-spacing: .1em; text-transform: uppercase; vertical-align: 1px;
+    }
+    .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 42px; padding-top: 17px; border-top: 1px solid var(--line); color: var(--quiet); font-family: var(--mono); font-size: 8px; }
+    .footer a { color: var(--muted); text-decoration: none; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 34px; }
+      .grid, .paths { grid-template-columns: 1fr; }
+      .page { width: min(100% - 28px, 680px); }
+      .topbar { padding-bottom: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="../../" aria-label="Prism — на главный сайт">
+        <span class="brand__mark" aria-hidden="true">P</span>
+        <span class="brand__name">PRISM <span>/ Timeline</span></span>
+      </a>
+      <a class="back" href="../../#projects">← Все проекты</a>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Prism Timeline · Версия 1.0</p>
+        <h1 id="page-title">Куда ушёл<br><em>ваш день?</em></h1>
+        <p class="lead">Prism Timeline живёт в строке меню macOS и в трее Windows и тихо пишет в фоне: сколько времени экран был включён и какое приложение было активным. Без разрешений системы, без аккаунта и без облака.</p>
+        <div class="actions">
+          <a class="button button--primary" href="./downloads/Prism-Timeline-macOS-1.0.zip" download>
+            Скачать для macOS <span aria-hidden="true">↓</span>
+          </a>
+          <a class="button" href="./downloads/Prism-Timeline-Windows-1.0.zip" download>
+            Скачать для Windows <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <p class="meta">macOS 14+ · ZIP · 0,6 МБ · первый запуск: правый клик → «Открыть»<br>Windows · ZIP · 9,4 МБ · нужен установленный .NET 10<br>Бесплатно · данные хранятся на самом компьютере</p>
+      </div>
+
+      <aside class="mock" aria-label="Как выглядит экран дня в Prism Timeline">
+        <div class="mock__bar" aria-hidden="true">
+          <span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span>
+          <span class="mock__label">PRISM / TIMELINE</span>
+        </div>
+        <div class="mock__body">
+          <div class="mock__head">
+            <span class="mock__title">День</span>
+            <span class="mock__count">строка меню · пишет в фоне</span>
+          </div>
+          <p class="mock__sub">время на экране · активное приложение</p>
+          <svg viewBox="0 0 320 80" role="img" aria-label="Кольцо времени на экране">
+            <circle cx="34" cy="40" r="22" fill="none" stroke="rgba(241,237,225,.1)" stroke-width="5"/>
+            <circle cx="34" cy="40" r="22" fill="none" stroke="#e8c486" stroke-width="5" stroke-linecap="round"
+                    stroke-dasharray="138.2" stroke-dashoffset="40" transform="rotate(-90 34 40)"/>
+            <text x="34" y="44" text-anchor="middle" fill="#f3f0e7" font-family="SFMono-Regular, Consolas, monospace" font-size="9">8ч</text>
+            <text x="72" y="34" fill="#969188" font-family="SFMono-Regular, SF Mono, Consolas, monospace" font-size="7" letter-spacing="1.2">ВРЕМЯ НА ЭКРАНЕ</text>
+            <text x="72" y="52" fill="#e8c486" font-family="SFMono-Regular, Consolas, monospace" font-size="9">8 ч 20 мин</text>
+            <text x="320" y="34" text-anchor="end" fill="#969188" font-family="SFMono-Regular, SF Mono, Consolas, monospace" font-size="7" letter-spacing="1.2">ДЕНЬ</text>
+            <text x="320" y="52" text-anchor="end" fill="#f3f0e7" font-family="Iowan Old Style, Georgia, serif" font-size="12">четверг</text>
+          </svg>
+          <svg viewBox="0 0 320 74" role="presentation" aria-hidden="true" focusable="false">
+            <text x="0" y="12" fill="#969188" font-family="SFMono-Regular, Consolas, monospace" font-size="7" letter-spacing="1.2">ПО ВРЕМЕНИ</text>
+            <rect x="0" y="22" width="320" height="1" fill="rgba(241,237,225,.12)"/>
+            <text x="0" y="40" fill="#f3f0e7" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="9">Редактор кода</text>
+            <text x="320" y="40" text-anchor="end" fill="#e8c486" font-family="SFMono-Regular, Consolas, monospace" font-size="8">4 ч 12 мин</text>
+            <rect x="0" y="47" width="320" height="1" fill="rgba(241,237,225,.12)"/>
+            <text x="0" y="64" fill="#f3f0e7" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="9">Браузер</text>
+            <text x="320" y="64" text-anchor="end" fill="#9bc5be" font-family="SFMono-Regular, Consolas, monospace" font-size="8">2 ч 40 мин</text>
+          </svg>
+          <p class="mock__note">АКТИВНОСТЬ · ОСЬ 09:00–21:00 · ЛИНИЯ «СЕЙЧАС»</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" aria-labelledby="features-title">
+      <h2 class="section__title" id="features-title">Что делает Timeline</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="card__num">01</span>
+          <h3 class="card__title">Экран дня</h3>
+          <p class="card__text">Кольцо времени на экране и список приложений «по времени». Карточка «Активность» — восемь дорожек с осью часов 09:00–21:00 и янтарной линией «сейчас».</p>
+        </article>
+        <article class="card">
+          <span class="card__num">02</span>
+          <h3 class="card__title">Экран недели</h3>
+          <p class="card__text">«Ритм недели»: семь столбцов пн–вс, среднее за день и сумма за неделю, четыре полосы — фокус, переключения, самое частое и проекты.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">03</span>
+          <h3 class="card__title">Только локально</h3>
+          <p class="card__text">Без разрешений системы, без аккаунта и облака. Каждый день — один JSON-файл на вашем диске; приложение не просит доступ к содержимому экрана.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="day-title" style="margin-top:40px;">
+      <h2 class="section__title" id="day-title">Экран дня</h2>
+      <figure class="figure" style="margin:0;">
+        <div class="figure__bar" aria-hidden="true">
+          <span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span>
+          <span class="figure__label">PRISM / TIMELINE · ДЕНЬ</span>
+        </div>
+        <svg viewBox="0 0 1000 340" role="img" aria-labelledby="day-svg-title">
+          <title id="day-svg-title">Карточка «Активность» в Prism Timeline: восемь дорожек с отрезками работы в приложениях, ось часов от 09:00 до 21:00 и янтарная линия «сейчас» около 17:40</title>
+          <defs>
+            <linearGradient id="tl-track" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#e8c486" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#e8c486" stop-opacity=".05"/>
+            </linearGradient>
+            <linearGradient id="tl-track-teal" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#9bc5be" stop-opacity=".24"/>
+              <stop offset="1" stop-color="#9bc5be" stop-opacity=".06"/>
+            </linearGradient>
+            <filter id="tl-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3"/>
+            </filter>
+          </defs>
+
+          <rect x="0.5" y="0.5" width="999" height="339" rx="10" fill="#111410" stroke="rgba(241,237,225,.12)"/>
+
+          <!-- заголовок карточки -->
+          <text x="26" y="34" fill="#969188" font-family="SFMono-Regular, SF Mono, Consolas, monospace" font-size="9" letter-spacing="1.6">АКТИВНОСТЬ</text>
+          <text x="974" y="34" text-anchor="end" fill="#969188" font-family="SFMono-Regular, SF Mono, Consolas, monospace" font-size="9" letter-spacing="1.2">09:00 — 21:00</text>
+          <line x1="26" y1="46" x2="974" y2="46" stroke="rgba(241,237,225,.08)"/>
+
+          <!-- сетка часов: 09:00..21:00, 12 делений по 80 px от x=130 -->
+          <!-- вертикали -->
+          <g stroke="rgba(241,237,225,.06)">
+            <line x1="130"  y1="58" x2="130"  y2="292"/>
+            <line x1="210"  y1="58" x2="210"  y2="292"/>
+            <line x1="290"  y1="58" x2="290"  y2="292"/>
+            <line x1="370"  y1="58" x2="370"  y2="292"/>
+            <line x1="450"  y1="58" x2="450"  y2="292"/>
+            <line x1="530"  y1="58" x2="530"  y2="292"/>
+            <line x1="610"  y1="58" x2="610"  y2="292"/>
+            <line x1="690"  y1="58" x2="690"  y2="292"/>
+            <line x1="770"  y1="58" x2="770"  y2="292"/>
+            <line x1="850"  y1="58" x2="850"  y2="292"/>
+            <line x1="930"  y1="58" x2="930"  y2="292"/>
+          </g>
+          <line x1="130" y1="292" x2="930" y2="292" stroke="rgba(241,237,225,.16)"/>
+          <line x1="970" y1="292" x2="970" y2="292" stroke="rgba(241,237,225,.16)"/>
+
+          <!-- подписи часов -->
+          <g fill="#969188" font-family="SFMono-Regular, SF Mono, Consolas, monospace" font-size="8" text-anchor="middle">
+            <text x="130" y="308">09:00</text>
+            <text x="290" y="308">11:00</text>
+            <text x="450" y="308">13:00</text>
+            <text x="610" y="308">15:00</text>
+            <text x="770" y="308">17:00</text>
+            <text x="930" y="308">19:00</text>
+            <text x="970" y="308" text-anchor="end">21:00</text>
+          </g>
+
+          <!-- дорожки-подложки -->
+          <g fill="rgba(241,237,225,.035)">
+            <rect x="130" y="64"  width="800" height="18" rx="4"/>
+            <rect x="130" y="92"  width="800" height="18" rx="4"/>
+            <rect x="130" y="120" width="800" height="18" rx="4"/>
+            <rect x="130" y="148" width="800" height="18" rx="4"/>
+            <rect x="130" y="176" width="800" height="18" rx="4"/>
+            <rect x="130" y="204" width="800" height="18" rx="4"/>
+            <rect x="130" y="232" width="800" height="18" rx="4"/>
+            <rect x="130" y="260" width="800" height="18" rx="4"/>
+          </g>
+
+          <!-- 8 дорожек: отрезки приложений (1 час = 80 px, старт 09:00 = x 130) -->
+          <!-- 01 Редактор кода -->
+          <rect x="130" y="64"  width="20"  height="18" rx="3" fill="url(#tl-track)"/>
+          <rect x="190" y="64"  width="200" height="18" rx="3" fill="url(#tl-track)"/>
+          <rect x="470" y="64"  width="240" height="18" rx="3" fill="url(#tl-track)"/>
+          <rect x="790" y="64"  width="140" height="18" rx="3" fill="url(#tl-track)"/>
+          <!-- 02 Браузер -->
+          <rect x="150" y="92"  width="40"  height="18" rx="3" fill="url(#tl-track-teal)"/>
+          <rect x="390" y="92"  width="80"  height="18" rx="3" fill="url(#tl-track-teal)"/>
+          <rect x="710" y="92"  width="80"  height="18" rx="3" fill="url(#tl-track-teal)"/>
+          <!-- 03 Чат -->
+          <rect x="210" y="120" width="30"  height="18" rx="3" fill="url(#tl-track-teal)"/>
+          <rect x="530" y="120" width="40"  height="18" rx="3" fill="url(#tl-track-teal)"/>
+          <rect x="850" y="120" width="30"  height="18" rx="3" fill="url(#tl-track-teal)"/>
+          <!-- 04 Почта -->
+          <rect x="250" y="148" width="50"  height="18" rx="3" fill="url(#tl-track)"/>
+          <rect x="610" y="148" width="40"  height="18" rx="3" fill="url(#tl-track)"/>
+          <!-- 05 Документы -->
+          <rect x="310" y="176" width="70"  height="18" rx="3" fill="url(#tl-track)"/>
+          <rect x="650" y="176" width="50"  height="18" rx="3" fill="url(#tl-track)"/>
+          <!-- 06 Терминал -->
+          <rect x="150" y="204" width="30"  height="18" rx="3" fill="url(#tl-track-teal)"/>
+          <rect x="470" y="204" width="60"  height="18" rx="3" fill="url(#tl-track-teal)"/>
+          <rect x="810" y="204" width="50"  height="18" rx="3" fill="url(#tl-track-teal)"/>
+          <!-- 07 Дизайн -->
+          <rect x="340" y="232" width="120" height="18" rx="3" fill="url(#tl-track)"/>
+          <rect x="560" y="232" width="40"  height="18" rx="3" fill="url(#tl-track)"/>
+          <!-- 08 Встречи -->
+          <rect x="290" y="260" width="60"  height="18" rx="3" fill="url(#tl-track-teal)"/>
+          <rect x="540" y="260" width="60"  height="18" rx="3" fill="url(#tl-track-teal)"/>
+          <rect x="700" y="260" width="50"  height="18" rx="3" fill="url(#tl-track-teal)"/>
+
+          <!-- линия «сейчас» — 17:40 = 130 + 8.667 ч × 80 ≈ 823 -->
+          <line x1="823" y1="56" x2="823" y2="296" stroke="#e8c486" stroke-width="1.2" opacity=".55" filter="url(#tl-glow)"/>
+          <line x1="823" y1="56" x2="823" y2="296" stroke="#e8c486" stroke-width="1.2"/>
+          <rect x="782" y="40" width="82" height="14" rx="7" fill="rgba(232,196,134,.12)" stroke="rgba(232,196,134,.42)"/>
+          <text x="823" y="50" text-anchor="middle" fill="#e8c486" font-family="SFMono-Regular, SF Mono, Consolas, monospace" font-size="8" letter-spacing="1">СЕЙЧАС</text>
+
+          <!-- подписи дорожек -->
+          <g fill="#b8b3a6" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="9">
+            <text x="112" y="77"  text-anchor="end">Редактор кода</text>
+            <text x="112" y="105" text-anchor="end">Браузер</text>
+            <text x="112" y="133" text-anchor="end">Чат</text>
+            <text x="112" y="161" text-anchor="end">Почта</text>
+            <text x="112" y="189" text-anchor="end">Документы</text>
+            <text x="112" y="217" text-anchor="end">Терминал</text>
+            <text x="112" y="245" text-anchor="end">Дизайн</text>
+            <text x="112" y="273" text-anchor="end">Встречи</text>
+          </g>
+          <g fill="#969188" font-family="SFMono-Regular, SF Mono, Consolas, monospace" font-size="7" text-anchor="middle">
+            <text x="38" y="77">01</text>
+            <text x="38" y="105">02</text>
+            <text x="38" y="133">03</text>
+            <text x="38" y="161">04</text>
+            <text x="38" y="189">05</text>
+            <text x="38" y="217">06</text>
+            <text x="38" y="245">07</text>
+            <text x="38" y="273">08</text>
+          </g>
+
+          <!-- подвал иллюстрации -->
+          <line x1="26" y1="322" x2="974" y2="322" stroke="rgba(241,237,225,.08)"/>
+          <g font-family="SFMono-Regular, SF Mono, Consolas, monospace" font-size="8" letter-spacing="1">
+            <text x="26" y="336" fill="#e8c486">● ВРЕМЯ НА ЭКРАНЕ</text>
+            <text x="240" y="336" fill="#9bc5be">● АКТИВНОСТЬ В ПРИЛОЖЕНИЯХ</text>
+            <text x="974" y="336" text-anchor="end" fill="#969188">ПРИМЕР ИНТЕРФЕЙСА</text>
+          </g>
+        </svg>
+        <figcaption class="figure__caption">Пример: карточка «Активность» — восемь дорожек, ось часов 09:00–21:00, янтарная линия «сейчас».</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="paths-title" style="margin-top:40px;">
+      <h2 class="section__title" id="paths-title">Скачать</h2>
+      <div class="paths">
+        <article class="path path--app">
+          <span class="path__os">macOS 14+</span>
+          <h3 class="path__title">Приложение для Mac</h3>
+          <p class="path__text">Живёт в строке меню и пишет в фоне. В архиве — приложение, первый запуск через правый клик → «Открыть».</p>
+          <a class="path__link" href="./downloads/Prism-Timeline-macOS-1.0.zip" download>СКАЧАТЬ .ZIP · 0,6 МБ ↓</a>
+          <span class="path__note">Сборка без подписи Apple — поэтому Gatekeeper попросит подтверждение</span>
+        </article>
+        <article class="path path--app">
+          <span class="path__os">Windows</span>
+          <h3 class="path__title">Приложение для Windows</h3>
+          <p class="path__text">Живёт в трее и пишет в фоне. В архиве приложение вместе с зависимостями фреймворка .NET 10.</p>
+          <a class="path__link" href="./downloads/Prism-Timeline-Windows-1.0.zip" download>СКАЧАТЬ .ZIP · 9,4 МБ ↓</a>
+          <span class="path__note">Нужен установленный .NET 10</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="download" aria-labelledby="download-title">
+      <div>
+        <h2 class="download__title" id="download-title">Prism Timeline для macOS и Windows</h2>
+        <p class="download__text">Версия 1.0 · бесплатно · ZIP · без аккаунта.</p>
+      </div>
+      <div class="actions" style="margin-top:0;">
+        <a class="button button--primary" href="./downloads/Prism-Timeline-macOS-1.0.zip" download>macOS · 0,6 МБ <span aria-hidden="true">↓</span></a>
+        <a class="button" href="./downloads/Prism-Timeline-Windows-1.0.zip" download>Windows · 9,4 МБ <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="honest" aria-labelledby="honest-title">
+      <h3 class="honest__title" id="honest-title">Честно о сборках</h3>
+      <p>Сборка для macOS не подписана сертификатом Apple. При первом запуске зажмите Control и кликните по приложению (или правый клик → «Открыть»), затем подтвердите открытие — дальше оно запускается обычным двойным кликом.</p>
+      <p>Для Windows нужен установленный .NET 10: в архиве приложение вместе с зависимостями фреймворка, но сам .NET 10 должен стоять в системе.</p>
+      <p>Разрешения системы не нужны: Timeline не читает содержимое экрана, не ведёт запись экрана и не просит доступ к другим приложениям.</p>
+    </section>
+
+    <section class="section" aria-labelledby="next-title" style="margin-top:40px;">
+      <h2 class="section__title" id="next-title">Что дальше</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="card__num">СЕЙЧАС</span>
+          <h3 class="card__title">Экран дня <span class="tag">Работает</span></h3>
+          <p class="card__text">Кольцо времени на экране, список «по времени» и карточка «Активность» с дорожками и осью часов.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">СЕЙЧАС</span>
+          <h3 class="card__title">Экран недели <span class="tag">Работает</span></h3>
+          <p class="card__text">«Ритм недели» по дням пн–вс, среднее за день и сумма за неделю, четыре полосы: фокус, переключения, самое частое, проекты.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">ДАЛЬШЕ</span>
+          <h3 class="card__title">Подробная аналитика <span class="tag">В разработке</span></h3>
+          <p class="card__text">Имена окон и разбор того, что происходило внутри приложений. В самом приложении так и отмечено: эта часть ещё в разработке и пока не готова.</p>
+        </article>
+      </div>
+
+      <div class="honest" aria-labelledby="next-honest-title">
+        <h3 class="honest__title" id="next-honest-title">Что работает уже сейчас</h3>
+        <p>Время с включённым экраном, активное приложение, экран дня и экран недели. Интерфейс масштабируется сам, а зуму можно задать вручную: ⌘+ / ⌘− / ⌘0 на macOS, Ctrl+ / Ctrl− / Ctrl+0 на Windows.</p>
+        <p>Данные лежат только на компьютере: <span style="font-family:var(--mono);font-size:10px;">~/Library/Application Support/Prism Timeline/day-ГГГГ-ММ-ДД.json</span>, на Windows — в <span style="font-family:var(--mono);font-size:10px;">%APPDATA%</span>. Облака и аккаунта нет.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Prism Timeline · 1.0</span>
+      <a href="../../">prism.net.ru</a>
+      <span>Время активного экрана · данные только локально</span>
+    </footer>
+  </main>
+</body>
+</html>
