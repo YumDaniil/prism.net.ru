@@ -97,6 +97,25 @@
           macOS: 'https://prism.net.ru/projects/prism-timeline/downloads/Prism-Timeline-macOS-1.0.zip',
           Windows: 'https://prism.net.ru/projects/prism-timeline/downloads/Prism-Timeline-Windows-1.0.zip'
         }
+      },
+      facet: {
+        index: '08',
+        kind: 'ПЛАГИН',
+        status: 'Доступен',
+        title: 'Prism Facet',
+        description: 'Грань Prism для Hermes Agent. Дописывает модели короткую подсказку — сначала решить, выиграет ли ответ от таблицы, графика или плана, и не рисовать ради рисования. В историю переписки эта строка не попадает.',
+        features: [
+          'Ставится одной фразой в чате Hermes',
+          'Ничего не рисует сам и не меняет системный промпт',
+          'Открытый код на GitHub, лицензия MIT',
+          'Нужен Hermes Agent 0.22.5 или новее'
+        ],
+        url: 'https://github.com/YumDaniil/prism-facet',
+        install: {
+          chat: 'Установи плагин YumDaniil/prism-facet',
+          shell: 'git clone https://github.com/YumDaniil/prism-facet.git "$HOME/.hermes/plugins/prism-facet"\nhermes plugins enable prism-facet',
+          foot: 'Потом перезапустите Hermes. Нужен Hermes Agent 0.22.5 или новее. Код открыт, лицензия MIT.'
+        }
       }
     };
 
@@ -113,6 +132,14 @@
   var demoButton = document.getElementById('project-modal-demo');
   var menu = document.getElementById('project-download-menu');
   var note = document.getElementById('project-modal-note');
+  var installBlock = document.getElementById('project-modal-install');
+  var installCode = document.getElementById('project-modal-install-code');
+  var installShell = document.getElementById('project-modal-install-shell');
+  var installFoot = document.querySelector('.project-modal__install-foot');
+  var installCopy = document.getElementById('project-modal-install-copy');
+  var installCopyShell = document.getElementById('project-modal-install-copy-shell');
+  var siteLabel = document.getElementById('project-modal-site-label');
+  var demoLabel = document.getElementById('project-modal-demo-label');
   var downloadBlock = demoButton ? demoButton.closest('.project-modal__download') : null;
   var openButtons = Array.prototype.slice.call(document.querySelectorAll('[data-project-open]'));
   var lastTrigger = null;
@@ -155,6 +182,7 @@
 
   function openMenu() {
     if (menuOpen) return;
+    if (currentProject && currentProject.install) return;
     var anyDownload = false;
     Array.prototype.forEach.call(menu.querySelectorAll('[data-platform]'), function (choice) {
       if (!choice.hidden) anyDownload = true;
@@ -193,17 +221,30 @@
     });
     siteLink.href = project.url;
     siteLink.setAttribute('aria-label', 'Открыть сайт проекта ' + project.title);
+    var isPlugin = Boolean(project.install);
+    if (siteLabel) siteLabel.textContent = isPlugin ? 'Исходный код на GitHub' : 'Открыть сайт проекта';
+    if (demoLabel) demoLabel.textContent = isPlugin ? 'Как установить' : 'Скачать приложение';
+    if (installBlock) installBlock.hidden = !isPlugin;
+    if (isPlugin) {
+      if (installCode) installCode.textContent = project.install.chat;
+      if (installShell) installShell.textContent = project.install.shell;
+      if (installFoot) installFoot.textContent = project.install.foot;
+    }
     var hasDownloads = Boolean(project.downloads);
     Array.prototype.forEach.call(menu.querySelectorAll('[data-platform]'), function (choice) {
       var platform = choice.getAttribute('data-platform');
       choice.hidden = !project.downloads || !project.downloads[platform];
     });
     if (downloadBlock) downloadBlock.hidden = !hasDownloads;
-    demoButton.disabled = !hasDownloads;
+    demoButton.disabled = false;
     demoButton.setAttribute('aria-expanded', 'false');
-    note.textContent = hasDownloads
-      ? 'Выберите систему — начнётся скачивание архива.'
-      : 'Приложения для macOS и Windows в разработке.';
+    if (isPlugin) {
+      note.textContent = 'Скопируйте строку и вставьте в чат Hermes.';
+    } else {
+      note.textContent = hasDownloads
+        ? 'Выберите систему — начнётся скачивание архива.'
+        : 'Приложения для macOS и Windows в разработке.';
+    }
     closeMenu(false);
     openButtons.forEach(function (button) {
       button.setAttribute('aria-expanded', String(button === trigger));
@@ -265,6 +306,47 @@
     link.remove();
     demoButton.focus({ preventScroll: true });
   });
+
+  function copyText(text, button) {
+    if (!text) return;
+    var done = function () {
+      if (button) {
+        var was = button.textContent;
+        button.textContent = 'Скопировано';
+        window.setTimeout(function () { button.textContent = was; }, 1600);
+      }
+      note.textContent = 'Строка скопирована — вставьте её в чат Hermes.';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+      return;
+    }
+    fallbackCopy(text, done);
+  }
+
+  function fallbackCopy(text, done) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); done(); } catch (_) {}
+    area.remove();
+  }
+
+  if (installCopy) {
+    installCopy.addEventListener('click', function () {
+      copyText(installCode ? installCode.textContent : '', installCopy);
+    });
+  }
+
+  if (installCopyShell) {
+    installCopyShell.addEventListener('click', function () {
+      copyText(installShell ? installShell.textContent : '', installCopyShell);
+    });
+  }
 
   document.addEventListener('pointerdown', function (event) {
     if (menuOpen && !menu.contains(event.target) && !demoButton.contains(event.target)) {
