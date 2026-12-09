@@ -1,7 +1,14 @@
-/* Prism Preflight — web prototype 0.4
-   Демо-данные + локальный чекер на 127.0.0.1:8093. */
+/* Prism Preflight — web 0.5
+   Проверка сайта идёт на сервере Prism: https://api.prism.net.ru/check
+   При недоступности сервера показывается демо-отчёт. */
 
-const API_BASE = location.protocol === 'file:' ? 'http://127.0.0.1:8093' : location.origin;
+const LOCAL_CHECKER = 'http://127.0.0.1:8093';
+const REMOTE_CHECKER = 'https://api.prism.net.ru';
+const API_BASE = location.protocol === 'file:'
+  ? LOCAL_CHECKER
+  : (location.protocol === 'http:' || location.protocol === 'https:')
+    ? REMOTE_CHECKER
+    : LOCAL_CHECKER;
 const STORAGE_PREFIX = 'prism-preflight:last:';
 
 const demoReport = {
@@ -387,7 +394,7 @@ function fallbackReport(url, agency, reason) {
   state.previous = null;
   renderReport(report);
   setStatus(reason || 'Локальный чекер не запущен — показан демо-отчёт.');
-  showToast('Демо-режим: для реальной проверки запустите server.py');
+  showToast('Демо-режим: сервер проверки не ответил.');
 }
 
 function storageKey(url) {
@@ -453,7 +460,7 @@ async function runCheck(event) {
   } catch (error) {
     const reason = error.name === 'AbortError'
       ? 'Проверка заняла слишком много времени — показан демо-отчёт.'
-      : `Локальный чекер не отвечает — показан демо-отчёт. ${error.message || ''}`.trim();
+      : `Сервер проверки не отвечает — показан демо-отчёт. ${error.message || ''}`.trim();
     fallbackReport(url.toString(), agency, reason);
   } finally {
     clearTimeout(timer);
@@ -466,7 +473,7 @@ function resetDemo() {
   const agency = els.agency.value.trim() || demoReport.agency;
   state.previous = null;
   renderReport(demoFor(url, agency));
-  setStatus('Демо-режим. Для реальной проверки запустите локальный чекер.');
+  setStatus('Демо-режим. Это пример отчёта, а не проверка вашего сайта.');
   showToast('Показан демонстрационный отчёт.');
 }
 
