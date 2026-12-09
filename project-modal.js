@@ -116,6 +116,24 @@
           shell: 'git clone https://github.com/YumDaniil/prism-facet.git "$HOME/.hermes/plugins/prism-facet"\nhermes plugins enable prism-facet',
           foot: 'Потом перезапустите Hermes. Нужен Hermes Agent 0.22.5 или новее. Код открыт, лицензия MIT.'
         }
+      },
+      xnote: {
+        index: '09',
+        kind: 'КАРТЫ',
+        status: 'Доступен',
+        title: 'Prism XNote',
+        description: 'Интеллект-карты для macOS. Темы и подтемы создаются с клавиатуры, одна карта может иметь несколько листов, шесть цветовых гамм меняют линии и фон. Каждая карта — обычный файл .xnote на диске: темы, заметки и картинки внутри одного файла.',
+        features: [
+          'Темы с клавиатуры: Enter, Tab, стрелки',
+          'Несколько листов на одну карту',
+          'Поиск, заметки, папки, корзина на 30 дней',
+          'Шесть цветовых гамм: линии и фон',
+          'Только macOS, без аккаунта и облака'
+        ],
+        url: 'https://prism.net.ru/projects/prism-xnote/',
+        downloads: {
+          macOS: 'https://github.com/YumDaniil/prism.net.ru/releases/download/xnote-2.14/Prism-XNote-macOS-2.14.zip'
+        }
       }
     };
 

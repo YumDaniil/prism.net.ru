@@ -10,3 +10,7 @@ dist/
 build/
 *.xpi
 *.crx
+
+# Сборка Prism XNote весит 114 МБ — больше лимита GitHub в 100 МБ.
+# Архив лежит в выпуске репозитория (Releases), а не в коде сайта.
+projects/prism-xnote/downloads/*.zip

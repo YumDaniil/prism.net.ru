@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0a">
+  <meta name="description" content="Prism XNote — интеллект-карты для macOS. Карты и картинки внутри одного файла, несколько листов на карту, шесть цветовых гамм. Карты хранятся на компьютере.">
+  <title>Prism XNote — интеллект-карты на macOS</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0c09;
+      --panel: #111410;
+      --panel-soft: #171a15;
+      --ink: #f3f0e7;
+      --muted: #b8b3a6;
+      --quiet: #969188;
+      --amber: #e8c486;
+      --amber-bright: #f2d7a2;
+      --teal: #9bc5be;
+      --peach: #df9b83;
+      --line: rgb(241 237 225 / 12%);
+      --line-strong: rgb(241 237 225 / 24%);
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Avenir Next", "Segoe UI", Arial, sans-serif;
+      --mono: "SFMono-Regular", "SF Mono", Consolas, monospace;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--bg); }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: clip;
+      background:
+        radial-gradient(circle at 8% -8%, rgb(232 196 134 / 9%), transparent 32rem),
+        radial-gradient(circle at 92% 10%, rgb(155 197 190 / 6%), transparent 30rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 26px 0 52px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 30px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand__mark {
+      display: grid; place-items: center; width: 38px; height: 38px;
+      border: 1px solid rgb(232 196 134 / 42%); border-radius: 50%;
+      color: var(--amber); font-family: var(--serif); font-size: 19px; font-style: italic;
+      background: rgb(232 196 134 / 8%);
+    }
+    .brand__name { font-family: var(--serif); font-size: 17px; letter-spacing: .06em; }
+    .brand__name span { color: var(--amber); font-style: italic; }
+    .back { color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .08em; text-decoration: none; }
+    .back:hover { color: var(--amber); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr); gap: 56px; align-items: center; padding: 54px 0 60px; }
+    .eyebrow { margin: 0 0 14px; color: var(--amber); font-family: var(--mono); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: var(--serif); font-size: clamp(46px, 7vw, 82px); font-weight: 400; line-height: .95; letter-spacing: -.045em; }
+    h1 em { color: var(--amber); font-weight: 400; }
+    .lead { max-width: 520px; margin: 22px 0 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; }
+    .button {
+      display: inline-flex; align-items: center; gap: 9px; min-height: 44px;
+      padding: 11px 15px; border: 1px solid var(--line); border-radius: 9px;
+      color: var(--muted); background: var(--panel); text-decoration: none;
+      font-family: var(--sans); font-size: 12px; transition: transform .2s, border-color .2s;
+    }
+    .button:hover { transform: translateY(-1px); border-color: var(--line-strong); }
+    .button--primary { border-color: transparent; color: #26140f; background: linear-gradient(135deg, var(--amber), var(--amber-bright)); font-weight: 600; }
+    .button--teal { border-color: rgb(155 197 190 / 38%); color: var(--teal); background: rgb(155 197 190 / 8%); }
+    .button--teal:hover { border-color: rgb(155 197 190 / 70%); }
+    .meta { margin: 17px 0 0; color: var(--quiet); font-family: var(--mono); font-size: 9px; line-height: 1.7; }
+    .mock {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 18px;
+      background: var(--panel); box-shadow: 0 28px 80px rgb(0 0 0 / 28%);
+    }
+    .mock__bar { display: flex; align-items: center; gap: 5px; padding: 13px 15px; border-bottom: 1px solid var(--line); }
+    .mock__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+    .mock__dot:first-child { background: var(--peach); }
+    .mock__dot:nth-child(2) { background: var(--amber); }
+    .mock__dot:nth-child(3) { background: var(--teal); }
+    .mock__label { margin-left: 8px; color: var(--quiet); font-family: var(--mono); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+    .mock__body { padding: 16px; }
+    .mock__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+    .mock__title { font-family: var(--serif); font-size: 20px; }
+    .mock__count { color: var(--teal); font-family: var(--mono); font-size: 9px; }
+    .mock__sub { margin: 0 0 12px; color: var(--quiet); font-family: var(--mono); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+    .mock__note { margin: 12px 0 0; padding: 10px; border: 1px solid rgb(232 196 134 / 22%); border-radius: 7px; color: var(--amber); background: rgb(232 196 134 / 6%); font-family: var(--mono); font-size: 8px; letter-spacing: .04em; }
+    .section { padding: 40px 0 0; border-top: 1px solid var(--line); }
+    .section__title { margin: 0 0 18px; font-family: var(--serif); font-size: 34px; font-weight: 400; letter-spacing: -.025em; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .card { padding: 18px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); }
+    .card__num { color: var(--amber); font-family: var(--mono); font-size: 9px; }
+    .card__title { margin: 11px 0 6px; font-size: 13px; font-weight: 600; }
+    .card__text { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+
+    /* Иллюстрация интерфейса дня */
+    .figure {
+      margin-top: 28px; padding: 14px; border: 1px solid var(--line); border-radius: 16px;
+      background: var(--panel); overflow: hidden;
+    }
+    .figure__bar { display: flex; align-items: center; gap: 5px; padding: 0 4px 12px; }
+    .figure__label { margin-left: 8px; color: var(--quiet); font-family: var(--mono); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+    .figure svg { display: block; width: 100%; height: auto; }
+    .figure__caption { margin: 12px 4px 2px; color: var(--quiet); font-family: var(--mono); font-size: 8px; line-height: 1.6; letter-spacing: .04em; }
+
+    /* Две платформы — равнозначные блоки */
+    .paths { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 28px; }
+    .path {
+      display: flex; flex-direction: column; gap: 10px; padding: 20px;
+      border: 1px solid var(--line); border-radius: 14px; background: var(--panel);
+      transition: border-color .2s, transform .2s var(--ease);
+    }
+    .path:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+    .path--app { border-color: rgb(232 196 134 / 26%); background: rgb(232 196 134 / 5%); }
+    .path__os { color: var(--quiet); font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .path--app .path__os { color: var(--amber); }
+    .path__title { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 400; }
+    .path__text { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .path__link {
+      margin-top: auto; display: inline-flex; align-items: center; gap: 7px;
+      color: var(--amber); font-family: var(--mono); font-size: 10px; letter-spacing: .06em;
+      text-decoration: none;
+    }
+    .path__link:hover { text-decoration: underline; }
+    .path__note { color: var(--quiet); font-family: var(--mono); font-size: 8px; line-height: 1.6; }
+
+    .download { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 28px; padding: 22px; border: 1px solid rgb(232 196 134 / 28%); border-radius: 14px; background: rgb(232 196 134 / 6%); }
+    .download__title { margin: 0 0 4px; font-family: var(--serif); font-size: 24px; font-weight: 400; }
+    .download__text { margin: 0; color: var(--muted); font-size: 11px; }
+    .honest { margin-top: 28px; padding: 18px 20px; border-left: 2px solid rgb(155 197 190 / 40%); background: rgb(155 197 190 / 4%); border-radius: 0 10px 10px 0; }
+    .honest__title { margin: 0 0 8px; font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+    .honest p { margin: 0 0 8px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .honest p:last-child { margin-bottom: 0; }
+    .tag {
+      display: inline-block; margin-left: 6px; padding: 1px 6px; border: 1px solid rgb(232 196 134 / 38%);
+      border-radius: 999px; color: var(--amber); font-family: var(--mono); font-size: 8px;
+      letter-spacing: .1em; text-transform: uppercase; vertical-align: 1px;
+    }
+    .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 42px; padding-top: 17px; border-top: 1px solid var(--line); color: var(--quiet); font-family: var(--mono); font-size: 8px; }
+    .footer a { color: var(--muted); text-decoration: none; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 34px; }
+      .grid, .paths { grid-template-columns: 1fr; }
+      .page { width: min(100% - 28px, 680px); }
+      .topbar { padding-bottom: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style></head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="../../" aria-label="Prism — на главный сайт">
+        <span class="brand__mark" aria-hidden="true">P</span>
+        <span class="brand__name">PRISM <span>/ XNote</span></span>
+      </a>
+      <a class="back" href="../../#projects">← Все проекты</a>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Prism XNote · Версия 2.14</p>
+        <h1 id="page-title">Мысли —<br><em>на карте.</em></h1>
+        <p class="lead">Prism XNote — приложение для интеллект-карт на macOS. Темы и подтемы, ветви между ними, заметки к темам, поиск по всем картам. Каждая карта — обычный файл на вашем диске, у неё может быть несколько листов.</p>
+        <div class="actions">
+          <a class="button button--primary" href="https://github.com/YumDaniil/prism.net.ru/releases/download/xnote-2.14/Prism-XNote-macOS-2.14.zip" download>
+            Скачать для macOS <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <p class="meta">macOS 13+ · ZIP · 114 МБ · первый запуск: правый клик → «Открыть»<br>Только macOS. Версия 2.14 · Бесплатно · данные хранятся на самом компьютере</p>
+      </div>
+
+      <aside class="mock" aria-label="Как выглядит главное окно Prism XNote со всеми картами">
+        <div class="mock__bar" aria-hidden="true">
+          <span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span>
+          <span class="mock__label">PRISM / XNOTE</span>
+        </div>
+        <div class="mock__body">
+          <div class="mock__head">
+            <span class="mock__title">Все карты</span>
+            <span class="mock__count">7 карт · 2 папки</span>
+          </div>
+          <p class="mock__sub">обзор · поиск · корзина</p>
+          <svg viewBox="0 0 320 150" role="img" aria-labelledby="xn-mock-title">
+            <title id="xn-mock-title">Главное окно Prism XNote: сетка карточек с миниатюрами карт</title>
+            <rect x="0" y="0" width="320" height="150" fill="none"/>
+            <g>
+              <rect x="0" y="8" width="96" height="62" rx="6" fill="#171a15" stroke="rgba(241,237,225,.12)"/>
+              <circle cx="48" cy="30" r="7" fill="#e8c486" opacity=".85"/>
+              <path d="M48 30 L27 48 M48 30 L70 46 M48 30 L48 52" stroke="rgba(232,196,134,.5)" stroke-width="1"/>
+              <text x="8" y="62" fill="#969188" font-family="SFMono-Regular, Consolas, monospace" font-size="6">ПРОЕКТ</text>
+              <rect x="112" y="8" width="96" height="62" rx="6" fill="#171a15" stroke="rgba(241,237,225,.12)"/>
+              <circle cx="160" cy="30" r="7" fill="#9bc5be" opacity=".85"/>
+              <path d="M160 30 L140 44 M160 30 L181 44" stroke="rgba(155,197,190,.5)" stroke-width="1"/>
+              <text x="120" y="62" fill="#969188" font-family="SFMono-Regular, Consolas, monospace" font-size="6">ИДЕИ</text>
+              <rect x="224" y="8" width="96" height="62" rx="6" fill="#171a15" stroke="rgba(241,237,225,.12)"/>
+              <circle cx="272" cy="30" r="7" fill="#df9b83" opacity=".85"/>
+              <path d="M272 30 L252 45 M272 30 L293 45" stroke="rgba(223,155,131,.5)" stroke-width="1"/>
+              <text x="232" y="62" fill="#969188" font-family="SFMono-Regular, Consolas, monospace" font-size="6">ЗАМЕТКИ</text>
+
+              <rect x="0" y="80" width="96" height="62" rx="6" fill="#171a15" stroke="rgba(241,237,225,.12)"/>
+              <circle cx="48" cy="102" r="7" fill="#e8c486" opacity=".6"/>
+              <path d="M48 102 L30 116 M48 102 L68 116" stroke="rgba(232,196,134,.35)" stroke-width="1"/>
+              <text x="8" y="134" fill="#969188" font-family="SFMono-Regular, Consolas, monospace" font-size="6">УЧЁБА</text>
+              <rect x="112" y="80" width="96" height="62" rx="6" fill="#141611" stroke="rgba(241,237,225,.08)" stroke-dasharray="3 3"/>
+              <text x="160" y="116" text-anchor="middle" fill="#5c5850" font-family="SFMono-Regular, Consolas, monospace" font-size="14">+</text>
+              <text x="160" y="130" text-anchor="middle" fill="#5c5850" font-family="SFMono-Regular, Consolas, monospace" font-size="6">НОВАЯ ПАПКА</text>
+            </g>
+          </svg>
+          <p class="mock__note">КАРТЫ — ФАЙЛЫ .XNOTE · КОРЗИНА 30 ДНЕЙ · ПОИСК</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" aria-labelledby="features-title">
+      <h2 class="section__title" id="features-title">Что делает XNote</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="card__num">01</span>
+          <h3 class="card__title">Карты с клавиатуры</h3>
+          <p class="card__text">Enter — соседняя тема, Tab — подтема, Shift+Tab — на уровень выше, стрелки — переход между темами. К любой теме можно оставить заметку, открыть её в отдельном окне.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">02</span>
+          <h3 class="card__title">Несколько листов</h3>
+          <p class="card__text">Одна карта — несколько листов. Крупная тема делится на части, и каждая открывается отдельно, своим листом, не превращаясь в отдельную карту.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">03</span>
+          <h3 class="card__title">Карта — файл на диске</h3>
+          <p class="card__text">У каждой карты свой файл .xnote. Перекинули файл — переехало всё: темы, заметки, картинки. Папки, поиск по всем картам, корзина на 30 дней.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="editor-title" style="margin-top:40px;">
+      <h2 class="section__title" id="editor-title">Полотно карты</h2>
+      <figure class="figure" style="margin:0;">
+        <div class="figure__bar" aria-hidden="true">
+          <span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span>
+          <span class="figure__label">PRISM / XNOTE · КАРТА</span>
+        </div>
+        <svg viewBox="0 0 1000 340" role="img" aria-labelledby="xn-svg-title">
+          <title id="xn-svg-title">Полотно карты Prism XNote: корневая тема в центре, ветви в обе стороны, у одной темы картинка над текстом</title>
+          <defs>
+            <linearGradient id="xn-img" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e8c486" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#9bc5be" stop-opacity=".35"/>
+            </linearGradient>
+          </defs>
+
+          <rect x="0.5" y="0.5" width="999" height="339" rx="10" fill="#111410" stroke="rgba(241,237,225,.12)"/>
+
+          <!-- связи -->
+          <g stroke="#d4884a" stroke-width="1.6" opacity=".75">
+            <path d="M500 170 C 560 170, 580 110, 650 110"/>
+            <path d="M500 170 C 560 170, 580 170, 650 170"/>
+            <path d="M500 170 C 560 170, 580 230, 650 230"/>
+          </g>
+          <g stroke="#5f8f88" stroke-width="1.6" opacity=".75">
+            <path d="M500 170 C 440 170, 420 110, 350 110"/>
+            <path d="M500 170 C 440 170, 420 170, 350 170"/>
+            <path d="M500 170 C 440 170, 420 230, 350 230"/>
+          </g>
+
+          <!-- корень -->
+          <rect x="430" y="150" width="140" height="40" rx="9" fill="#232720" stroke="rgba(232,196,134,.42)"/>
+          <text x="500" y="175" text-anchor="middle" fill="#f3f0e7" font-family="Iowan Old Style, Georgia, serif" font-size="16">Карта</text>
+
+          <!-- правая ветвь: тема с картинкой -->
+          <rect x="650" y="92" width="104" height="36" rx="8" fill="#1b1e18" stroke="rgba(241,237,225,.16)"/>
+          <rect x="662" y="70" width="44" height="20" rx="3" fill="url(#xn-img)"/>
+          <text x="702" y="115" text-anchor="middle" fill="#e8c486" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="11">Идея</text>
+
+          <rect x="650" y="152" width="104" height="36" rx="8" fill="#1b1e18" stroke="rgba(241,237,225,.16)"/>
+          <text x="702" y="175" text-anchor="middle" fill="#e8c486" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="11">План</text>
+
+          <rect x="650" y="212" width="104" height="36" rx="8" fill="#1b1e18" stroke="rgba(241,237,225,.16)"/>
+          <text x="702" y="235" text-anchor="middle" fill="#e8c486" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="11">Сроки</text>
+
+          <!-- левая ветвь -->
+          <rect x="246" y="92" width="104" height="36" rx="8" fill="#1b1e18" stroke="rgba(241,237,225,.16)"/>
+          <text x="298" y="115" text-anchor="middle" fill="#9bc5be" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="11">Заметки</text>
+
+          <rect x="246" y="152" width="104" height="36" rx="8" fill="#1b1e18" stroke="rgba(241,237,225,.16)"/>
+          <text x="298" y="175" text-anchor="middle" fill="#9bc5be" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="11">Вопросы</text>
+
+          <rect x="246" y="212" width="104" height="36" rx="8" fill="#1b1e18" stroke="rgba(241,237,225,.16)"/>
+          <text x="298" y="235" text-anchor="middle" fill="#9bc5be" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="11">Ссылки</text>
+
+          <!-- подвал -->
+          <line x1="26" y1="292" x2="974" y2="292" stroke="rgba(241,237,225,.08)"/>
+          <g font-family="SFMono-Regular, SF Mono, Consolas, monospace" font-size="8" letter-spacing="1">
+            <text x="26" y="312" fill="#e8c486">● ВЕТВЬ ЯНТАРЬ</text>
+            <text x="200" y="312" fill="#9bc5be">● ВЕТВЬ ТИЛ</text>
+            <text x="974" y="312" text-anchor="end" fill="#969188">ВЫБЕРИТЕ ГАММУ В НАСТРОЙКАХ</text>
+          </g>
+        </svg>
+        <figcaption class="figure__caption">Пример: карта с корнем в центре, ветви в обе стороны, у темы «Идея» картинка над текстом.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="palettes-title" style="margin-top:40px;">
+      <h2 class="section__title" id="palettes-title">Шесть цветовых гамм</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="card__num">ГАММЫ</span>
+          <h3 class="card__title">Линии и фон</h3>
+          <p class="card__text">Prism, Тёплый, Холодный, Природный, Ночной, Яркий. Гамма меняет цвет ветвей и фон полотна карты — светлая и тёмная тема у каждой своя.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">НАСТРОЙКА</span>
+          <h3 class="card__title">Настройки → Формат</h3>
+          <p class="card__text">Гамма выбирается в окне настроек, рядом со стилем расположения. Выбор запоминается между запусками.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">ТЕКСТ</span>
+          <h3 class="card__title">Текст идёт за темой</h3>
+          <p class="card__text">В светлой теме текст тёмный, в тёмной — светлый. Гамма меняет только оформление линий и фона, читаемость остаётся.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="paths-title" style="margin-top:40px;">
+      <h2 class="section__title" id="paths-title">Скачать</h2>
+      <div class="paths">
+        <article class="path path--app">
+          <span class="path__os">macOS 13+</span>
+          <h3 class="path__title">Приложение для Mac</h3>
+          <p class="path__text">В архиве приложение Prism XNote 2.14. Первый запуск — правый клик по приложению → «Открыть».</p>
+          <a class="path__link" href="https://github.com/YumDaniil/prism.net.ru/releases/download/xnote-2.14/Prism-XNote-macOS-2.14.zip" download>СКАЧАТЬ .ZIP · 114 МБ ↓</a>
+          <span class="path__note">Сборка без подписи Apple — поэтому при первом запуске понадобится подтверждение</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="download" aria-labelledby="download-title">
+      <div>
+        <h2 class="download__title" id="download-title">Prism XNote для macOS</h2>
+        <p class="download__text">Версия 2.14 · бесплатно · ZIP · без аккаунта.</p>
+      </div>
+      <div class="actions" style="margin-top:0;">
+        <a class="button button--primary" href="https://github.com/YumDaniil/prism.net.ru/releases/download/xnote-2.14/Prism-XNote-macOS-2.14.zip" download>macOS · 114 МБ <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="honest" aria-labelledby="honest-title">
+      <h3 class="honest__title" id="honest-title">Честно о сборке</h3>
+      <p>Сборка для macOS не подписана сертификатом Apple. При первом запуске зажмите Control и кликните по приложению (или правый клик → «Открыть»), затем подтвердите открытие — дальше оно запускается обычным двойным кликом.</p>
+      <p>Работает только на macOS. Windows-версии нет. Синхронизации, аккаунта и облака нет: карты лежат обычными файлами на вашем компьютере, в папке приложения.</p>
+      <p>Карты можно переносить: у каждой свой файл .xnote, внутри которого лежат темы, заметки и картинки. Перенос на другой компьютер — это перенос одного файла, без дополнительных папок.</p>
+    </section>
+
+    <section class="section" aria-labelledby="next-title" style="margin-top:40px;">
+      <h2 class="section__title" id="next-title">Что дальше</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="card__num">СЕЙЧАС</span>
+          <h3 class="card__title">Карты <span class="tag">Работает</span></h3>
+          <p class="card__text">Темы и подтемы с клавиатуры, стрелки между темами, заметки к темам, несколько листов на одну карту.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">СЕЙЧАС</span>
+          <h3 class="card__title">Главное окно <span class="tag">Работает</span></h3>
+          <p class="card__text">Все карты, недавние, корзина на 30 дней, папки, поиск. Миниатюры карт в сетке.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">ДАЛЬШЕ</span>
+          <h3 class="card__title">Синхронизация <span class="tag">В разработке</span></h3>
+          <p class="card__text">Хранение карт на сервере Prism под Prism ID. Пока этой части нет — карты только на компьютере.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Prism XNote · 2.14</span>
+      <a href="../../">prism.net.ru</a>
+      <span>Интеллект-карты для macOS · данные только локально</span>
+    </footer>
+  </main>
+</body>
+</html>
