@@ -1,4 +1,4 @@
-/* Prism Preflight — web prototype 0.4
+/* Prism Preflight — web app
    Демо-данные + локальный чекер на 127.0.0.1:8093. */
 
 const API_BASE = location.protocol === 'file:' ? 'http://127.0.0.1:8093' : location.origin;
