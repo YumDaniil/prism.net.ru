@@ -21,7 +21,7 @@
       <span class="brand__mark">P</span>
       <span class="brand__text">
         <span class="brand__name">Prism Preflight</span>
-        <span class="brand__sub">White-label проверка сайта</span>
+        <span class="brand__sub">White-label отчёт о проверке сайта</span>
       </span>
     </a>
   </header>
@@ -31,46 +31,31 @@
       <div class="eyebrow"><span></span>Проверка</div>
       <h1 class="controls__title">Отчёт, который<br><em>не стыдно</em> отдать клиенту.</h1>
       <p class="controls__lead">
-        Вставьте адрес сайта. Prism проверит публичные страницы и соберёт
-        замечания в отчёт с брендом вашей студии.
+        Отчёт о проверке сайта с брендом вашей студии. Проверка работает
+        в настольном приложении — ссылки для скачивания слева.
       </p>
 
-      <form id="checkForm" class="form" novalidate>
-        <label class="field">
-          <span class="field__label">Адрес сайта</span>
-          <input id="urlInput" name="url" type="url" inputmode="url"
-                 placeholder="https://example.com" autocomplete="url" required
-                 value="https://example.com">
-        </label>
-
-        <label class="field">
-          <span class="field__label">Название агентства</span>
-          <input id="agencyInput" name="agency" type="text"
-                 placeholder="Example" autocomplete="organization"
-                 maxlength="48" value="Example">
-        </label>
-
-        <div class="field">
-          <span class="field__label">Акцент отчёта</span>
-          <div class="swatches" id="swatches" role="group" aria-label="Цвет отчёта">
-            <button type="button" class="swatch is-active" data-accent="#e8c486" aria-label="Золотой" aria-pressed="true"></button>
-            <button type="button" class="swatch" data-accent="#ef927c" aria-label="Персиковый" aria-pressed="false"></button>
-            <button type="button" class="swatch" data-accent="#a9c6c3" aria-label="Мятный" aria-pressed="false"></button>
-            <button type="button" class="swatch" data-accent="#9fb7e8" aria-label="Голубой" aria-pressed="false"></button>
-          </div>
-        </div>
-
-        <div class="form__actions">
-          <button class="btn btn--primary" id="checkBtn" type="submit">
-            <span class="btn__spinner" aria-hidden="true"></span>
-            <span class="btn__label">Проверить сайт</span>
-          </button>
-          <button class="btn btn--ghost" id="demoBtn" type="button">Демо-отчёт</button>
-        </div>
-        <p class="form__status" id="formStatus" role="status">
-          Демо-режим. Для реальной проверки запустите локальный чекер.
+      <div class="controls__notice" role="note">
+        <p class="controls__notice-title">Проверка в браузере пока недоступна</p>
+        <p class="controls__notice-text">
+          Сайт не может проанализировать сайт — для этого нужен сервер.
+          Скоро эта функция появится здесь же.
         </p>
-      </form>
+        <p class="controls__notice-text">
+          Сейчас проверить сайт можно в настольном приложении для macOS и Windows.
+        </p>
+        <div class="controls__notice-actions">
+          <a class="btn btn--primary" href="../prism-preflight/downloads/Prism-Preflight-macOS-0.4.zip" download>
+            <span class="btn__label">Скачать для macOS</span>
+          </a>
+          <a class="btn btn--ghost" href="../prism-preflight/downloads/Prism-Preflight-Windows-0.4.zip" download>
+            <span class="btn__label">Скачать для Windows</span>
+          </a>
+        </div>
+        <p class="controls__notice-note">
+          macOS · ZIP · 0,7 МБ · Windows · ZIP · 39,8 МБ · нужен установленный .NET 10
+        </p>
+      </div>
 
       <div class="limits">
         <div class="limits__item">
@@ -87,7 +72,6 @@
         </div>
       </div>
     </aside>
-
 
     <main class="workspace" aria-label="Отчёт">
       <div class="workspace__toolbar">

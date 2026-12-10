@@ -194,6 +194,28 @@ button { color: inherit; }
 
 .controls__lead { margin: 0 0 24px; color: var(--muted); font-size: 13px; }
 
+/* Объявление: проверка в браузере недоступна, приложение — можно скачать */
+.controls__notice {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--accent-line, rgba(232, 196, 134, 0.42));
+  border-radius: 14px;
+  background: var(--accent-soft, rgba(232, 196, 134, 0.14));
+}
+.controls__notice-title {
+  margin: 0;
+  color: var(--accent, #e8c486);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.controls__notice-text { margin: 0; color: var(--ink, #f1eee7); font-size: 13px; line-height: 1.55; }
+.controls__notice-actions { display: grid; gap: 8px; margin-top: 4px; }
+.controls__notice-note { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.controls__notice .btn { justify-content: center; text-decoration: none; }
+
 .form { display: flex; flex-direction: column; gap: 16px; }
 
 .field { display: flex; flex-direction: column; gap: 7px; }
